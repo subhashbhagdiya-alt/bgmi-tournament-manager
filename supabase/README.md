@@ -18,6 +18,7 @@ The connected Supabase project is `ztveuftgtgmaallxnabo` (Mumbai region). Its mi
 - `20261129151820_admin_results_and_leaderboard`
 - `20261129151859_award_team_points_and_unique_leaderboard`
 - `20261129152046_capacity_status_and_start_requirements`
+- `20261129152158_team_roster_management`
 - `20261129152046_capacity_status_and_start_requirements`
 
 **Migration history note:** The original SQL source files for the first six applied migrations are not present in this repository. The latest incremental migration `supabase/migrations/20261129145419_secure_team_creation_and_invites.sql` is version-controlled. Do not fabricate or replay guessed historical migrations against the live database. Before further structural changes, reconstruct and review a verified baseline/snapshot from the live catalog and document a clean migration workflow.
@@ -64,3 +65,5 @@ Admin result submission requires a confirmed registration and a live/completed t
 Migration `20261129151912_capacity_trigger_return_safe` uses explicit trigger operation handling in the capacity synchronization trigger.
 
 Migration `20261129152046_capacity_status_and_start_requirements` corrects the trigger function to use explicit trigger event handling.
+
+Migration `20261129152158_team_roster_management` adds secure leave/remove/transfer-captain RPCs. Team rosters are frozen while active registrations exist to prevent match roster tampering.
