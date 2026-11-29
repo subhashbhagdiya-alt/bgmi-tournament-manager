@@ -1,67 +1,54 @@
-# BGMI Tournament Manager — Project Status
+# BGMI Arena — Project Status
 
-Last reviewed: 2026-11-29
+Last reviewed: 2026-11-30
 
-## Current architecture
+## Architecture
+- GitHub repository is the source of truth: https://github.com/subhashbhagdiya-alt/bgmi-tournament-manager
+- Frontend: React + Vite; PWA/service-worker and Capacitor Android wrapper.
+- Hosting: Vercel Free linked to GitHub main; deployment intentionally paused with Ignore Build Step `exit 0`.
+- Auth/data: Supabase Free, Mumbai region, project `ztveuftgtgmaallxnabo`.
 
-- Source of truth: GitHub repository.
-- Frontend: React + Vite.
-- Hosting: Vercel, linked to GitHub `main` for automatic deployments.
-- Backend data/auth: Supabase project in Mumbai region.
-- Supabase is intentionally limited to database/auth workloads. Schema changes must be tracked as SQL migrations in this repository; do not use the dashboard as the source of truth for future schema changes.
+## Verified infrastructure
+- [x] Supabase reports `ACTIVE_HEALTHY`.
+- [x] 16 public tables; all listed tables have RLS enabled.
+- [x] 40 recorded database migrations applied.
+- [x] Vercel project exists and is linked to GitHub.
+- [x] Environment variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` exist in Production, Preview and Development.
+- [x] No Vercel deployments or domains on the new project yet; deployment remains paused.
+- [x] GitHub CI build workflow is manual-only to conserve free Actions usage.
 
-## Verified current state
+## Implemented
+- Auth: email signup/signin/signout/session, password-reset email, PASSWORD_RECOVERY handler, confirm-new-password UI and Supabase updateUser call.
+- Profiles: gaming UID/name, validation.
+- Teams: Duo/Squad/TDM creation/join, hashed invite, rotation, captain change, roster limits and registration lock.
+- Tournament browsing, map/mode filters, admin draft/configuration/lifecycle, room credential protection and timed reveal.
+- Registration: solo and captain-team, profile/roster/window/capacity/duplicate checks, free confirmed entries, paid entries pending only.
+- Results, admin verification/correction, points ledger, leaderboard, results history.
+- TDM winner cash-prize record/loser points-only enforcement.
+- Points redemption: Solo 100, Duo 200, Squad 400; mode-bound one-use coupons, 90-day expiry; TDM excluded.
+- Notifications, support/privacy requests, admin replies and audit-log view.
+- Privacy notice and community rules/terms.
 
-- [x] GitHub repository exists and contains the React/Vite prototype.
-- [x] Vercel Git project is linked to this GitHub repository.
-- [x] Vercel production deployment was READY for commit `a63524cdda1552a2d71c2d1bd7f0ff63f7fac849` at the latest review.
-- [x] Supabase project exists and was ACTIVE_HEALTHY at last check.
-- [x] Core tables have Row Level Security enabled.
-- [x] Player game profile table exists for BGMI Gaming UID and Gaming Name.
-- [x] Private tournament room credential table and five-minute reveal authorization RPC exist.
-- [x] Direct client access to private room credentials is denied.
-- [x] Team-security migrations are applied and version-controlled (`20261129145419_secure_team_creation_and_invites`, `20261129145810_set_tdm_team_roster_to_four`).
-- [ ] Original SQL source for the first six historical migrations is still missing; reconstruct a verified baseline before future structural changes.
+## Development changes in this pass
+- [x] Completed password recovery callback and password update form.
+- [x] Recovery modal remounts reliably on auth recovery event.
+- [x] Added point/coupon terms and privacy disclosure.
+- [x] Added release/owner checklist for admin bootstrap, Auth redirects, Vercel and schema restoration.
+- [x] Paused Vercel deployment/builds to avoid accidental production publishing and Free build usage.
 
-## Implemented tournament rules in the prototype
+## Remaining blockers / release work
+- [ ] Set Supabase Auth Site URL and exact redirect allowlist after the final domain is assigned.
+- [ ] Owner creates account, verifies email and bootstraps admin using owner-only SQL; account UUID is not yet known.
+- [ ] Restore-ready database baseline: the first six historical migration sources were never committed. A catalog inventory is not a restore dump. Export and validate a baseline on a separate disposable project/branch; never reset production.
+- [ ] Functional tests (multi-user, registration, team, results, coupons, room access, support).
+- [ ] Security/abuse testing and dependency review.
+- [ ] Build web and Android debug APK; install and test the APK.
+- [ ] Final Vercel deployment, domain and public-access/protection verification.
+- [ ] Paid payments, refunds, payouts and reconciliation are not implemented and remain disabled; only add after legal/provider review and separate approval.
 
-- Maps: Livik, Erangel, Miramar.
-- Duo: 8 complete teams minimum on Livik; 14 on Erangel/Miramar.
-- Squad: 8 complete teams minimum on Livik; 14 on Erangel/Miramar.
-- Solo: 8 players minimum on Livik; 14 on Erangel/Miramar.
-- Duo and Squad charts show team total and per-person split.
-- TDM is intentionally not finalized; it remains a separate pending rules stage.
+## Links
+- [Release Checklist](./RELEASE_CHECKLIST.md)
+- [Test Plan](../TEST_PLAN.md)
+- [Supabase schema notes](../supabase/SCHEMA_STATUS.md)
 
-## Known gaps — do not launch with real money
-
-### Frontend
-- [ ] Replace demo tournament/player/leaderboard/wallet data with backend reads.
-- [x] Add Supabase email sign-up, sign-in, sign-out, and persisted-session handling in the frontend (live account flow still needs manual verification).
-- [x] Add authenticated BGMI Gaming UID and Gaming Name form with client-side validation and user-scoped upsert (live save/read still needs manual verification).
-- [x] Add secure team creation, invite-code join, captain invite rotation, and server-side roster capacity checks (Duo 2 / Squad 4 / TDM 4).
-- [ ] Manually test team creation/join/rotation with two real authenticated accounts and verify unauthorized access is denied.
-- [ ] Implement tournament registration with server-side capacity checks.
-- [ ] Show room ID/password only through the authorized RPC after reveal time.
-- [ ] Remove the fake Admin Preview toggle and all demo-only controls before public release.
-- [ ] Add loading, empty, and error states.
-
-### Backend and financial security
-- [ ] Reconstruct and review the six missing historical SQL migrations from the live database before future structural changes; version-control all future migrations.
-- [ ] Test RLS/RPC authorization with multiple users, unauthenticated users, team captains, accepted members, and unrelated users.
-- [ ] Review the five Supabase Security Advisor warnings for authenticated SECURITY DEFINER RPCs (four team RPCs plus room-access RPC); fixed search_path and explicit auth/ownership checks are implemented, but multi-user authorization tests remain pending.
-- [ ] Implement trusted admin authorization; never let users promote themselves through profile updates.
-- [ ] Implement server-side registration, pricing, capacity, cancellation, refunds, points, and payouts.
-- [ ] Integrate a compliant payment provider with signed webhook verification, idempotency, and reconciliation.
-- [ ] Add rate limits, duplicate-account/registration checks, abuse controls, and immutable audit events.
-- [ ] Add backup/recovery and incident-response procedures.
-
-### Quality and release
-- [ ] Add unit/integration tests for pricing calculations, registration limits, team rules, and access control.
-- [x] GitHub Actions production build passed for commit `a63524cdda1552a2d71c2d1bd7f0ff63f7fac849` (run `46274130016`).
-- [ ] Add dependency/security scanning and review findings.
-- [ ] Validate mobile UX and accessibility.
-- [ ] Complete legal, publisher-policy, and payment-provider compliance review before paid launch.
-
-## Operating principle
-
-GitHub is the source of truth for code, SQL migrations, policies, tests, CI, documentation, and release history. Avoid unnecessary database or hosting changes. Never put service-role or payment secrets in GitHub, frontend code, or public build artifacts.
+**Do not mark testing/build/deployment as passed until actual current-code runs are recorded.**
