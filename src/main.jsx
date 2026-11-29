@@ -43,6 +43,14 @@ const tournaments = [
 function App(){
  const [tab,setTab]=useState('Overview'); const [filter,setFilter]=useState('All');
  const [session,setSession]=useState(null); const [authLoading,setAuthLoading]=useState(true); const [authOpen,setAuthOpen]=useState(false);
+ const [installPrompt,setInstallPrompt]=useState(null); const [installNotice,setInstallNotice]=useState(''); const [isInstalled,setIsInstalled]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(display-mode: standalone)').matches);
+ useEffect(()=>{
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(()=>{});}
+  const handleInstall=(event)=>{event.preventDefault();setInstallPrompt(event);};
+  const handleInstalled=()=>{setIsInstalled(true);setInstallPrompt(null);setInstallNotice('BGMI Arena installed successfully.');};
+  window.addEventListener('beforeinstallprompt',handleInstall);window.addEventListener('appinstalled',handleInstalled);
+  return ()=>{window.removeEventListener('beforeinstallprompt',handleInstall);window.removeEventListener('appinstalled',handleInstalled);};
+ },[]);
  useEffect(()=>{
   if(!supabase){setAuthLoading(false);return;}
   let alive=true;
@@ -57,7 +65,7 @@ function App(){
    <div className="nav-label">MENU</div>{tabs.map(x=><button className={'nav '+(tab===x?'active':'')} onClick={()=>setTab(x)} key={x}><span>{({'Overview':'⌂','Tournaments':'🏆','Prize Pool':'💰','Leaderboard':'📊','My Teams':'👥'})[x]}</span>{x}</button>)}
    <div className="sidebar-bottom"><div className="profile"><div className="avatar">{session?.user?.email?.[0]?.toUpperCase()||'?'}</div><div><b>{session?.user?.email||'Guest player'}</b><small>{session?'Authenticated account':'Sign in to save your profile'}</small></div></div><button className="admin-toggle" onClick={()=>setAuthOpen(true)}>{session?'🔐 Account settings':'🔑 Sign in / Sign up'}</button></div>
   </aside>
-  <main><header><div className="mobile-brand">⚡ BGMI ARENA</div><div className="crumb">Arena / <strong>{tab}</strong></div><div className="head-actions"><button className="iconbtn" onClick={()=>setAuthOpen(true)}>{session?'👤':'🔑'}</button>{session?<button className="wallet" onClick={()=>supabase.auth.signOut()}>Sign out</button>:<button className="wallet" onClick={()=>setAuthOpen(true)}>Sign in</button>}</div></header>
+  <main><header><div className="mobile-brand">⚡ BGMI ARENA</div><div className="crumb">Arena / <strong>{tab}</strong></div><div className="head-actions"><button className="install-app" onClick={async()=>{setInstallNotice('');if(installPrompt){installPrompt.prompt();const choice=await installPrompt.userChoice;setInstallNotice(choice?.outcome==='accepted'?'Installing BGMI Arena…':'Install cancelled.');setInstallPrompt(null);}else{setInstallNotice('Install tip: browser menu → Install app / Add to Home screen. iPhone: Safari Share → Add to Home Screen.');}}}>{isInstalled?'Installed ✓':'Install app ↓'}</button><button className="iconbtn" onClick={()=>setAuthOpen(true)}>{session?'👤':'🔑'}</button>{session?<button className="wallet" onClick={()=>supabase.auth.signOut()}>Sign out</button>:<button className="wallet" onClick={()=>setAuthOpen(true)}>Sign in</button>}</div></header>{installNotice&&<div className="install-notice" role="status">{installNotice}<button onClick={()=>setInstallNotice('')} aria-label="Dismiss">×</button></div>}
   {tab==='Overview'&&<><section className="hero"><div className="hero-content"><span className="eyebrow">SEASON 01 · OPEN REGISTRATION</span><h1>PLAY. <em>COMPETE.</em><br/>CLAIM YOUR WIN.</h1><p>Join tournaments, build your team and climb the arena leaderboard.</p><button className="primary" onClick={()=>setTab('Tournaments')}>Explore Tournaments <span>→</span></button></div><div className="hero-art"><div className="ring"></div><div className="fighter">🎮</div><div className="hero-chip">🏆 <b>₹10,000+</b><small>PRIZE POOL</small></div></div></section>
    <section className="stats"><Stat label="Active Tournaments" value="04" icon="🏆"/><Stat label="Players Registered" value="128" icon="👥"/><Stat label="Prize Distributed" value="₹4,250" icon="💸"/><Stat label="Your Arena Points" value="320" icon="⚡"/></section>
    <div className="section-head"><div><h2>Upcoming Matches</h2><p>Find your next competition</p></div><button className="textbtn" onClick={()=>setTab('Tournaments')}>View all →</button></div><TournamentList list={tournaments.slice(0,3)}/>
