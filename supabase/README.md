@@ -65,3 +65,5 @@ Migration `20261129152504_registration_and_room_notifications` also notifies ros
 Migration `20261129152615_player_results_view` allows a player or accepted team member to read their own verified result records through a scoped RPC.
 
 Migration `20261129152723_public_tournament_capacity_counts` exposes aggregate tournament slot counts only, not player identities, for public listing progress.
+
+Migration `20261129152900_team_member_registration_visibility` shows team registrations to accepted roster members so they can see status and request room credentials. Only captains can cancel team entries.
