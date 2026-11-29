@@ -69,7 +69,7 @@ function App(){
   {tab==='Leaderboard'&&<Leaderboard/>}
   {tab==='My Teams'&&<TeamManager session={session} onSignIn={()=>setAuthOpen(true)} onProfile={()=>setTab('My Profile')}/>}{tab==='My Registrations'&&<RegistrationPanel session={session} onSignIn={()=>setAuthOpen(true)}/>}{tab==='My Results'&&<MyResults session={session} onSignIn={()=>setAuthOpen(true)}/>}{tab==='Support'&&<SupportPanel session={session} onSignIn={()=>setAuthOpen(true)}/>}{tab==='Notifications'&&<NotificationPanel session={session} onSignIn={()=>setAuthOpen(true)}/>}{tab==='Admin'&&<AdminPanel session={session} onSignIn={()=>setAuthOpen(true)}/>}
   {tab==='My Profile'&&<><div className="page-title"><h1>Player Profile</h1><p>Save your BGMI Gaming UID and in-game name to your private account profile.</p></div>{session?<GamingProfile session={session}/>:<div className="empty"><div>🔐</div><h3>Sign in required</h3><p>Sign in before saving your BGMI player details.</p><button className="primary" onClick={()=>setAuthOpen(true)}>Sign in / Sign up</button></div>}</>}
-  <footer>BGMI ARENA <span>Community tournament prototype · Play fair, compete responsibly.</span></footer>
+  <footer>BGMI ARENA <span>Community tournament prototype · Play fair, compete responsibly.</span><nav className="footer-links"><a href="/privacy.html">Privacy</a><a href="/terms.html">Rules & Terms</a><a href="https://github.com/subhashbhagdiya-alt/bgmi-tournament-manager" target="_blank" rel="noreferrer">GitHub</a></nav></footer>
  </main>{authOpen&&<AuthModal onClose={()=>setAuthOpen(false)} onSuccess={()=>setAuthOpen(false)}/>}</div>
 }
 function AuthModal({onClose,onSuccess}){
