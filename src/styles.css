@@ -36,3 +36,5 @@
 .correction-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.correction-form label{display:grid;gap:5px}
 
 .footer-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.footer-links a{color:#9ca6b2;text-decoration:underline;font-size:11px}.footer-links a:hover{color:#c8ff34}
+
+.redeem-panel{margin:18px 0;padding:18px;border:1px solid var(--border,#2b3038);border-radius:14px;background:var(--panel,#171b22)}.redeem-panel h2{margin:0 0 8px;font-size:18px}.redeem-panel p{font-size:13px;opacity:.75}.redeem-buttons{display:flex;flex-wrap:wrap;gap:8px}.redeem-buttons button,.coupon-item{border:1px solid var(--border,#303741);background:#202630;color:inherit;border-radius:10px;padding:10px}.redeem-buttons button:disabled{opacity:.45}.coupon-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:12px}.coupon-item{display:grid;gap:5px}.coupon-item small{opacity:.7}.register-select select{min-width:150px}.register-select{display:flex;flex-direction:column;gap:7px;min-width:180px}
