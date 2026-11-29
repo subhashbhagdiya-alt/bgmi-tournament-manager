@@ -85,6 +85,12 @@ Testing is intentionally deferred until development is complete.
 - [ ] Reconstruct a clean-project bootstrap from verified live catalog (tables, enums, constraints, policies, indexes, grants, functions, triggers)
 - [ ] Bootstrap on a separate disposable Supabase project; replay incremental migrations and compare catalog
 
+## Privacy and account requests
+- [ ] Privacy ticket category can be submitted by signed-in user
+- [ ] Privacy tickets remain owner-scoped and admin-visible only
+- [ ] Admin reply/resolution for access, correction and deletion request
+- [ ] Privacy notice accurately explains manual review and retention
+
 ## Release readiness
 - [ ] Legal/game-publisher/payment-provider review
 - [ ] Point redemption policy finalized and implemented
