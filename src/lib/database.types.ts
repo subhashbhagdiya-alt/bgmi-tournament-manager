@@ -569,6 +569,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_correct_match_result: {
+        Args: {
+          p_kills: number
+          p_placement: number
+          p_points: number
+          p_prize_paise: number
+          p_result_id: string
+        }
+        Returns: undefined
+      }
       admin_create_tournament: {
         Args: {
           p_entry_fee_paise: number
@@ -596,6 +606,20 @@ export type Database = {
           status: Database["public"]["Enums"]["registration_status"]
           team_id: string
           team_name: string
+        }[]
+      }
+      admin_list_match_results: {
+        Args: never
+        Returns: {
+          kills: number
+          participant: string
+          placement: number
+          points: number
+          prize_paise: number
+          registration_id: string
+          result_id: string
+          tournament_title: string
+          verified_at: string
         }[]
       }
       admin_list_support_tickets: {
