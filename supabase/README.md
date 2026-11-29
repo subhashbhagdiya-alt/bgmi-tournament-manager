@@ -54,6 +54,10 @@ See [SCHEMA_STATUS.md](./SCHEMA_STATUS.md) for a live catalog inventory and secu
 - Room credentials are only delivered through the authorized reveal RPC.
 - Admin membership is an owner-controlled allow-list; no self-claim from frontend.
 
+## Authentication recovery
+
+Password reset email redirects to the current app origin. Configure the Supabase Auth Site URL and exact redirect allowlist before release; see `docs/RELEASE_CHECKLIST.md`. The frontend handles the `PASSWORD_RECOVERY` event and calls `auth.updateUser` after confirming both password fields.
+
 ## Admin bootstrap
 After the owner creates their account, use the account UUID from Supabase Auth and execute this one-time SQL in Supabase SQL Editor using owner access:
 ```sql
