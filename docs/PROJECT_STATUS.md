@@ -35,8 +35,8 @@ Last reviewed: 2026-11-29
 
 ### Frontend
 - [ ] Replace demo tournament/player/leaderboard/wallet data with backend reads.
-- [ ] Implement real sign-up, sign-in, sign-out, and session recovery.
-- [ ] Collect and validate each player's BGMI Gaming UID and Gaming Name.
+- [x] Add Supabase email sign-up, sign-in, sign-out, and persisted-session handling in the frontend (live account flow still needs manual verification).
+- [x] Add authenticated BGMI Gaming UID and Gaming Name form with client-side validation and user-scoped upsert (live save/read still needs manual verification).
 - [ ] Implement team creation, invitations, acceptance, and roster limits.
 - [ ] Implement tournament registration with server-side capacity checks.
 - [ ] Show room ID/password only through the authorized RPC after reveal time.
@@ -55,6 +55,7 @@ Last reviewed: 2026-11-29
 
 ### Quality and release
 - [ ] Add unit/integration tests for pricing calculations, registration limits, team rules, and access control.
+- [x] GitHub Actions CI production build passed for commit `ddf557f92f95f1fdea7d9891f454a260c171eddf`.
 - [ ] Add dependency/security scanning and review findings.
 - [ ] Validate mobile UX and accessibility.
 - [ ] Complete legal, publisher-policy, and payment-provider compliance review before paid launch.
