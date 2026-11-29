@@ -119,6 +119,36 @@ export type Database = {
           },
         ]
       }
+      notifications: {
+        Row: {
+          body: string
+          category: string
+          created_at: string
+          id: string
+          read_at: string | null
+          title: string
+          user_id: string
+        }
+        Insert: {
+          body: string
+          category: string
+          created_at?: string
+          id?: string
+          read_at?: string | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          category?: string
+          created_at?: string
+          id?: string
+          read_at?: string | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       payment_transactions: {
         Row: {
           amount_paise: number
@@ -565,12 +595,27 @@ export type Database = {
         Args: { p_registration_id: string }
         Returns: undefined
       }
+      captain_remove_team_member: {
+        Args: { p_team_id: string; p_user_id: string }
+        Returns: undefined
+      }
       create_team: {
         Args: {
           p_mode: Database["public"]["Enums"]["tournament_mode"]
           p_name: string
         }
         Returns: Json
+      }
+      get_my_notifications: {
+        Args: never
+        Returns: {
+          body: string
+          category: string
+          created_at: string
+          id: string
+          read_at: string
+          title: string
+        }[]
       }
       get_my_points: { Args: never; Returns: number }
       get_my_registrations: {
@@ -605,11 +650,20 @@ export type Database = {
       }
       is_app_admin: { Args: never; Returns: boolean }
       join_team_by_code: { Args: { p_invite_code: string }; Returns: Json }
+      leave_team: { Args: { p_team_id: string }; Returns: undefined }
+      mark_notification_read: {
+        Args: { p_notification_id: string }
+        Returns: undefined
+      }
       register_for_tournament: {
         Args: { p_team_id?: string; p_tournament_id: string }
         Returns: string
       }
       rotate_team_invite: { Args: { p_team_id: string }; Returns: Json }
+      transfer_team_captain: {
+        Args: { p_new_captain_user_id: string; p_team_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       payment_status:
