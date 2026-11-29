@@ -12,7 +12,7 @@ A responsive BGMI tournament website and installable Android/PWA app with Supaba
 - Duo, Squad and TDM teams: invite codes, captain rotation, leave/remove/transfer, roster lock during active entries
 - Tournament browsing from database; Solo/Duo/Squad/TDM modes
 - Map/prize charts for Livik, Erangel, Miramar; TDM uses TDM map
-- Admin allow-list, draft creation, publish, live/completed/cancelled states, room ID/password management
+- Admin allow-list, draft creation/edit (rules and prize JSON), publish, live/completed/cancelled states, room ID/password management
 - Registration RPC validates profiles, team captain, roster completion, duplicate entries, map/mode, registration windows and capacity
 - Free entries confirm; paid entries stay pending (no payment processing)
 - Room credentials unlock through authorized RPC at match start minus five minutes
