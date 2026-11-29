@@ -152,7 +152,7 @@ function Stat({label,value,icon}){return <div className="stat"><span>{icon}</spa
 createRoot(document.getElementById('root')).render(<App/>);
 
 function TournamentBrowser({session,filter,setFilter}){
- const [items,setItems]=useState([]),[teams,setTeams]=useState([]),[teamChoice,setTeamChoice]=useState({}),[loading,setLoading]=useState(true),[error,setError]=useState(''),[notice,setNotice]=useState(''),[joining,setJoining]=useState('');
+ const [items,setItems]=useState([]),[teams,setTeams]=useState([]),[teamChoice,setTeamChoice]=useState({}),[capacity,setCapacity]=useState({}),[loading,setLoading]=useState(true),[error,setError]=useState(''),[notice,setNotice]=useState(''),[joining,setJoining]=useState('');
  async function load(){setLoading(true);setError('');if(!supabase){setError('Database is not configured.');setLoading(false);return;}try{const {data,error}=await supabase.from('tournaments').select('*').in('status',['open','full','locked','live','completed']).order('starts_at',{ascending:true,nullsFirst:false});if(error)throw error;setItems(data||[]);const {data:counts}=await supabase.rpc('get_tournament_capacity');setCapacity(Object.fromEntries((counts||[]).map(x=>[x.tournament_id,x])));}catch(e){setError(e.message||'Unable to load tournaments.');}finally{setLoading(false);}}
  useEffect(()=>{load();},[]);
  useEffect(()=>{if(session&&supabase){supabase.rpc('get_my_teams').then(({data})=>setTeams(Array.isArray(data)?data:[]));}},[session?.user?.id]);
