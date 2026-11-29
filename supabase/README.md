@@ -20,6 +20,7 @@ Project: `ztveuftgtgmaallxnabo` (Mumbai region). Applied migrations:
 - `20261129152257_in_app_notifications`
 - `20261129152504_registration_and_room_notifications`
 - `20261129152615_player_results_view`
+- `20261129152723_public_tournament_capacity_counts`
 
 The original SQL files for the first six applied migrations are absent from this repository. Do not recreate or replay guessed historical migrations. Review live catalog state before structural changes and keep all new incremental migrations versioned.
 
@@ -62,3 +63,5 @@ Payment gateway/webhook verification, refunds, financial reconciliation, payouts
 Migration `20261129152504_registration_and_room_notifications` also notifies roster members when registrations change status and when room credentials are scheduled. The notification includes the server-defined reveal time, not the room password.
 
 Migration `20261129152600_player_results_view` allows a player or accepted team member to read their own verified result records through a scoped RPC.
+
+Migration `20261129152723_public_tournament_capacity_counts` exposes aggregate tournament slot counts only, not player identities, for public listing progress.
