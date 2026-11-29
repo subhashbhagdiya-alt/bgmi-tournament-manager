@@ -41,8 +41,8 @@ npm run build
 npm run preview
 ```
 
-## Android APK
-GitHub → Actions → **Build Android APK** → Run workflow. Artifact retention is 14 days. CI builds a debug APK only; Play Store release requires signing and release configuration.
+## Builds
+GitHub → Actions → **Build Web App** → Run workflow to build/download the static website artifact. For the Android APK, run **Build Android APK**. Both workflows are manual-only to conserve free CI minutes. Artifact retention is 14 days. CI builds a debug APK only; Play Store release requires signing and release configuration.
 
 ## Free-service controls
 - Vercel Git deployments are temporarily paused using the project's Ignore Build Step to avoid build-rate limits while development continues. The existing production deployment remains available but does not contain the latest code until final deployment is re-enabled.
