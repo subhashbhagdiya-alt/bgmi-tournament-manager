@@ -72,4 +72,4 @@ Migration `20261129153149_admin_draft_tournament_edit` allows administrators to 
 
 Migration `20261129153505_restrict_admin_status_transitions` enforces explicit tournament lifecycle transitions and allows registration lock only from open/full status.
 
-Migration `20261129153620_revoke_excess_notification_ticket_grants` removes excess default table privileges (including TRUNCATE/TRIGGER/REFERENCES) from anon/authenticated on notification and support tables; authenticated users retain SELECT only under own-row RLS.
+Migration `20261129153629_revoke_excess_notification_ticket_grants` removes excess default table privileges (including TRUNCATE/TRIGGER/REFERENCES) from anon/authenticated on notification and support tables; authenticated users retain SELECT only under own-row RLS.
