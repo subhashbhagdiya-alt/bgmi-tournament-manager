@@ -1,1 +1,0 @@
-revoke all privileges on table public.notifications from anon,authenticated;grant select on table public.notifications to authenticated;revoke all privileges on table public.support_tickets from anon,authenticated;grant select on table public.support_tickets to authenticated;
