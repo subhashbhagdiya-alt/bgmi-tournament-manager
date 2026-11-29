@@ -71,3 +71,5 @@ Migration `20261129152955_team_member_registration_visibility` shows team regist
 Migration `20261129153149_admin_draft_tournament_edit` allows administrators to edit tournament details only while the tournament is still in draft status.
 
 Migration `20261129153505_restrict_admin_status_transitions` enforces explicit tournament lifecycle transitions and allows registration lock only from open/full status.
+
+Migration `20261129153620_revoke_excess_notification_ticket_grants` removes excess default table privileges (including TRUNCATE/TRIGGER/REFERENCES) from anon/authenticated on notification and support tables; authenticated users retain SELECT only under own-row RLS.
