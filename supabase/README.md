@@ -81,3 +81,5 @@ Migration `20261129153847_transfer_captain_registration_ownership` moves the cap
 Migration `20261129153935_room_and_open_status_guards` ensures reopening a full tournament returns it to full when its slots remain occupied and prevents room credential edits on finalized tournaments.
 
 Migration `20261129154036_team_join_notifications` notifies captains and other roster members when someone joins a team.
+
+Migration `20261129154145_gaming_profile_integrity_constraints` enforces UID format, IGN length and unique gaming UID per game at the database layer (not only in UI).
