@@ -18,7 +18,8 @@ Testing is intentionally deferred until development is complete.
 - [ ] Team join notifications
 
 ## Tournament
-- [ ] Admin draft create/edit, publish, lock, reopen, start, complete, cancel
+- [ ] Admin draft create/edit, prize JSON and rules JSON parse/validation, publish, lock, reopen, start, complete, cancel
+- [ ] Player sees event prizes and rules without unsafe rendering
 - [ ] Map/mode/size/minimum rules and prize JSON
 - [ ] Registration deadline shown as closed in UI and server RPC rejects after deadline
 - [ ] Open/full status synchronization after registration/cancellation
