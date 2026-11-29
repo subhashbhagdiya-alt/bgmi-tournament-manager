@@ -66,7 +66,7 @@ function App(){
   {tab==='Tournaments'&&<><div className="page-title"><h1>Tournaments</h1><p>Find a match, register and get ready to drop.</p></div><div className="filters">{['All','Solo','Duo','Squad','TDM'].map(f=><button className={filter===f?'selected':''} onClick={()=>setFilter(f)} key={f}>{f}</button>)}</div><TournamentList list={visible}/></>}
   {tab==='Prize Pool'&&<><div className="page-title"><h1>Prize Charts</h1><p>Map-wise minimum players, entry collection and rewards. Duo/Squad prizes show team total and per-player split.</p></div>{mapPlans.map(map=><section className="map-prize-section" key={map.map}><div className="section-head"><div><h2>{map.map}</h2><p>{map.map==='Livik'?'Livik entry: ₹20 / ₹40 per player':'Entry: ₹10 / ₹20 per player'} · {map.map==='Livik'?'Smaller-map lobby':'Standard lobby'}</p></div></div><div className="prize-grid">{prizePlans.filter(plan=>plan.map===map.map).map(plan=><div className="prize-card" key={plan.map+plan.mode}><div className="prize-head"><span>{plan.mode==='Solo'?'👤':plan.mode==='Duo'?'👥':'🛡️'}</span><h2>{plan.mode}</h2></div><p>{plan.mode==='Solo'?plan.participants+' players minimum':plan.teams+' teams · '+plan.participants+' players minimum'}</p>{plan.rows.map(row=><div className="prize-option" key={row.entry}><div className="fee">Entry ₹{row.entry} / player</div><div className="collection-line"><span>Collection</span><b>₹{row.collection}</b></div><table><thead><tr><th>Place</th><th>Team total</th><th>{plan.mode==='Solo'?'Player gets':'Per person'}</th></tr></thead><tbody>{row.rewards.map((reward,i)=><tr key={i}><td>{['🥇 1st','🥈 2nd','🥉 3rd','4th'][i]}</td><td>{plan.mode==='Solo'?'—':'₹'+reward}</td><td>₹{plan.mode==='Solo'?reward:reward/(plan.mode==='Duo'?2:4)}</td></tr>)}</tbody></table><div className="collection-line reward-line"><span>Total reward</span><b>₹{row.totalReward}</b></div><div className="collection-line remaining-line"><span>Remaining after rewards</span><b>₹{row.remaining}</b></div></div>)}</div>)}</div></section>)}<div className="notice">⚠️ Remaining amount is before payment charges, taxes, refunds and operating costs. TDM pricing and rewards will be finalized separately. Verify applicable laws and platform/payment-provider rules before any paid tournament launch.</div></>}
   {tab==='Leaderboard'&&<><div className="page-title"><h1>Leaderboard</h1><p>Season 01 · Top players</p></div><div className="leaderboard">{['AceHunter','SubhashOP','ClutchKing','MVPxRider','ZoneMaster'].map((n,i)=><div className="leader" key={n}><b className="rank">{i+1}</b><div className="avatar">{n[0]}</div><strong>{n}</strong><span className="points">{[920,850,720,660,540][i]} pts</span></div>)}</div></>}
-  {tab==='My Teams'&&<><div className="page-title"><h1>My Teams</h1><p>Manage your team lineup and tournament entries.</p></div><div className="empty"><div>👥</div><h3>No teams joined yet</h3><p>Team creation and tournament registration are not connected yet.</p><button className="primary" onClick={()=>setTab('Tournaments')}>Browse tournaments</button></div></>}
+  {tab==='My Teams'&&<TeamManager session={session} onSignIn={()=>setAuthOpen(true)} onProfile={()=>setTab('My Profile')}/ >}
   {tab==='My Profile'&&<><div className="page-title"><h1>Player Profile</h1><p>Save your BGMI Gaming UID and in-game name to your private account profile.</p></div>{session?<GamingProfile session={session}/>:<div className="empty"><div>🔐</div><h3>Sign in required</h3><p>Sign in before saving your BGMI player details.</p><button className="primary" onClick={()=>setAuthOpen(true)}>Sign in / Sign up</button></div>}</>}
   <footer>BGMI ARENA <span>Community tournament prototype · Play fair, compete responsibly.</span></footer>
  </main>{authOpen&&<AuthModal onClose={()=>setAuthOpen(false)} onSuccess={()=>setAuthOpen(false)}/>}</div>
@@ -88,6 +88,55 @@ function AuthModal({onClose,onSuccess}){
  }
  return <div className="auth-backdrop" role="presentation"><section className="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button className="auth-close" onClick={onClose} aria-label="Close">×</button><span className="eyebrow">BGMI ARENA ACCOUNT</span><h2 id="auth-title">{mode==='signin'?'Welcome back':'Create your account'}</h2><p>Use your email to securely access your player profile.</p>{!isSupabaseConfigured&&<div className="auth-error">Backend configuration is missing. Sign-in is unavailable until deployment environment variables are set.</div>}<form onSubmit={submit}><label>Email<input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" required maxLength="254"/></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==='signin'?'current-password':'new-password'} required minLength="8" maxLength="128"/></label><button className="primary auth-submit" disabled={busy||!isSupabaseConfigured}>{busy?'Please wait…':mode==='signin'?'Sign in':'Create account'}</button></form>{error&&<div className="auth-error">{error}</div>}{message&&<div className="auth-message">{message}</div>}<button className="auth-switch" onClick={()=>{setMode(mode==='signin'?'signup':'signin');setError('');setMessage('');}}>{mode==='signin'?'New player? Create an account':'Already registered? Sign in'}</button></section></div>;
 }
+
+function TeamManager({session,onSignIn,onProfile}){
+ const [teams,setTeams]=useState([]); const [teamName,setTeamName]=useState(''); const [mode,setMode]=useState('duo');
+ const [inviteInput,setInviteInput]=useState(''); const [newInvite,setNewInvite]=useState(''); const [busy,setBusy]=useState(false);
+ const [loading,setLoading]=useState(true); const [error,setError]=useState(''); const [message,setMessage]=useState('');
+ async function loadTeams(){
+  if(!supabase||!session){setLoading(false);return;}
+  setLoading(true);setError('');
+  try{const {data,error}=await supabase.rpc('get_my_teams');if(error)throw error;setTeams(Array.isArray(data)?data:[]);}
+  catch(err){setError(err.message||'Could not load teams.');}
+  finally{setLoading(false);}
+ }
+ useEffect(()=>{loadTeams();},[session?.user?.id]);
+ async function createTeam(e){
+  e.preventDefault();setBusy(true);setError('');setMessage('');setNewInvite('');
+  try{const {data,error}=await supabase.rpc('create_team',{p_name:teamName.trim(),p_mode:mode});if(error)throw error;setNewInvite(data.invite_code);setTeamName('');setMessage('Team created. Share this invite code with your teammates.');await loadTeams();}
+  catch(err){setError(err.message||'Could not create team.');}
+  finally{setBusy(false);}
+ }
+ async function joinTeam(e){
+  e.preventDefault();setBusy(true);setError('');setMessage('');setNewInvite('');
+  try{const {error}=await supabase.rpc('join_team_by_code',{p_invite_code:inviteInput.trim().toLowerCase()});if(error)throw error;setInviteInput('');setMessage('You joined the team successfully.');await loadTeams();}
+  catch(err){setError(err.message||'Could not join team.');}
+  finally{setBusy(false);}
+ }
+ async function rotateInvite(teamId){
+  setBusy(true);setError('');setMessage('');setNewInvite('');
+  try{const {data,error}=await supabase.rpc('rotate_team_invite',{p_team_id:teamId});if(error)throw error;setNewInvite(data.invite_code);setMessage('Invite code rotated. The previous code is now invalid.');}
+  catch(err){setError(err.message||'Could not rotate invite code.');}
+  finally{setBusy(false);}
+ }
+ async function copyInvite(){
+  try{await navigator.clipboard.writeText(newInvite);setMessage('Invite code copied.');}
+  catch{setMessage('Copy unavailable on this browser. Select and copy the code manually.');}
+ }
+ if(!session)return <><div className="page-title"><h1>My Teams</h1><p>Create a Duo/Squad team or join one with an invite code.</p></div><div className="empty"><div>🔐</div><h3>Sign in required</h3><p>Sign in and save your BGMI player profile before creating or joining a team.</p><button className="primary" onClick={onSignIn}>Sign in / Sign up</button></div></>;
+ return <><div className="page-title"><h1>My Teams</h1><p>Create a team, share a private invite code, or join a teammate's lobby.</p></div>
+  <div className="team-prerequisite">Before creating or joining a team, save your BGMI Gaming UID and Gaming Name in <button onClick={onProfile}>My Profile</button>.</div>
+  <div className="team-actions">
+   <form className="team-panel" onSubmit={createTeam}><h2>Create a team</h2><label>Team name<input value={teamName} onChange={e=>setTeamName(e.target.value)} minLength="2" maxLength="32" placeholder="Enter team name" required/></label><label>Mode<select value={mode} onChange={e=>setMode(e.target.value)}><option value="duo">Duo · 2 players</option><option value="squad">Squad · 4 players</option><option value="tdm">TDM · 8 players</option></select></label><button className="primary" disabled={busy}>{busy?'Please wait…':'Create team'}</button></form>
+   <form className="team-panel" onSubmit={joinTeam}><h2>Join with invite code</h2><label>Invite code<input value={inviteInput} onChange={e=>setInviteInput(e.target.value.replace(/[^0-9a-f]/gi,'').slice(0,48))} minLength="48" maxLength="48" placeholder="Paste 48-character code" required/></label><p>Ask your team captain for the current invite code.</p><button className="primary" disabled={busy||inviteInput.length!==48}>{busy?'Please wait…':'Join team'}</button></form>
+  </div>
+  {newInvite&&<section className="invite-reveal"><div><b>Private team invite code</b><p>Shown only now. Save it securely; the captain can generate a new code if it is lost.</p></div><code>{newInvite}</code><button onClick={copyInvite}>Copy code</button></section>}
+  {error&&<div className="auth-error">{error}</div>}{message&&<div className="auth-message">{message}</div>}
+  <div className="section-head"><div><h2>Your teams</h2><p>Membership and roster details</p></div><button className="textbtn" onClick={loadTeams}>Refresh ↻</button></div>
+  {loading?<div className="empty">Loading your teams…</div>:teams.length===0?<div className="empty"><div>👥</div><h3>No teams yet</h3><p>Create a new team or join using an invite code.</p></div>:<div className="team-list">{teams.map(team=>{const cap=team.mode==='duo'?2:team.mode==='squad'?4:8;return <article className="team-card" key={team.id}><div className="team-card-head"><div><span className="eyebrow">{team.mode.toUpperCase()} TEAM</span><h3>{team.name}</h3></div><span className="team-count">{team.members.length}/{cap} players</span></div><div className="team-members">{team.members.map(member=><div className="team-member" key={member.user_id}><span className="avatar">{(member.display_name||'P').slice(0,1).toUpperCase()}</span><div><b>{member.display_name||'Player'}</b><small>{member.gaming_name||'BGMI profile pending'}</small></div>{member.user_id===session.user.id&&<span className="captain-label">{team.is_captain?'CAPTAIN':'YOU'}</span>}</div>)}</div>{team.is_captain&&<button className="team-rotate" disabled={busy} onClick={()=>rotateInvite(team.id)}>Generate / rotate invite code</button>}</article>;})}</div>}
+ </>;
+}
+
 function GamingProfile({session}){
  const [gamingUid,setGamingUid]=useState(''); const [gamingName,setGamingName]=useState(''); const [loading,setLoading]=useState(true); const [busy,setBusy]=useState(false); const [message,setMessage]=useState(''); const [error,setError]=useState('');
  useEffect(()=>{let alive=true;(async()=>{if(!supabase){setLoading(false);return;}const {data,error}=await supabase.from('player_game_profiles').select('gaming_uid,gaming_name').eq('user_id',session.user.id).maybeSingle();if(!alive)return;if(error)setError('Could not load your player profile. Please retry.');else if(data){setGamingUid(data.gaming_uid||'');setGamingName(data.gaming_name||'');}setLoading(false);})();return()=>{alive=false;};},[session.user.id]);
