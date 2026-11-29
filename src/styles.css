@@ -20,3 +20,6 @@
 @media(max-width:700px){.form-grid,.room-form{grid-template-columns:1fr}.tournament-live{gap:9px}.register-select{width:100%}.register-select select{flex:1;max-width:none}.admin-row{align-items:flex-start}.admin-actions{width:100%}.reg-meta{flex-direction:column;gap:5px}}
 
 .points-balance{border:1px solid #374532;background:#1d271b;border-radius:8px;padding:12px 15px;margin:10px 0 16px;color:#c9eab2;font-size:13px}.room-reveal{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#1b241a;border:1px solid #41553b;border-radius:7px;padding:12px;color:#d6e9ca;font-size:12px}.room-reveal small{flex-basis:100%;color:#96a68f}.compact-empty{padding:18px}.result-form select{background:#101318;color:#f2f3f5;border:1px solid #343b44;padding:10px;border-radius:6px}
+
+.member-actions{display:flex;gap:5px;margin-left:auto}.member-actions button{border:1px solid #39424c;background:#222831;color:#cbd2dc;border-radius:5px;padding:5px 7px;font-size:10px}.member-actions button:last-child{color:#ff9d9d}.team-rotate{margin-top:10px}
+@media(max-width:600px){.member-actions{width:100%;margin-left:0}.member-actions button{flex:1}}
