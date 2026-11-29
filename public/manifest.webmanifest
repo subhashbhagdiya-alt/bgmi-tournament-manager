@@ -1,0 +1,23 @@
+{
+  "name": "BGMI Arena — Tournament Manager",
+  "short_name": "BGMI Arena",
+  "description": "BGMI tournament hub for teams, matches, points and tournament management.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#101318",
+  "theme_color": "#101318",
+  "categories": [
+    "games",
+    "sports"
+  ],
+  "icons": [
+    {
+      "src": "/icons/arena-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
