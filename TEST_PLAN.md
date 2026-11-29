@@ -1,0 +1,79 @@
+# Final test plan (not yet executed)
+
+Testing is intentionally deferred until development is complete.
+
+## Accounts and profiles
+- [ ] Sign up, email verification, sign in, sign out, expired session
+- [ ] Profile save and reload
+- [ ] UID format/length and IGN length validation
+- [ ] Duplicate BGMI UID blocked across accounts
+- [ ] Direct profile write attempts cannot change role/admin fields
+
+## Teams
+- [ ] Create Duo/Squad/TDM team; verify sizes/capacity
+- [ ] Valid/invalid/expired/rotated invite codes
+- [ ] Duplicate same-mode membership restrictions
+- [ ] Captain transfer; new captain can manage active registration
+- [ ] Leave/remove controls and roster freeze while registration active
+- [ ] Team join notifications
+
+## Tournament
+- [ ] Admin draft create/edit, publish, lock, reopen, start, complete, cancel
+- [ ] Map/mode/size/minimum rules and prize JSON
+- [ ] Open/full status synchronization after registration/cancellation
+- [ ] Slot count and concurrency/race test
+- [ ] Solo registration; complete team registration
+- [ ] Incomplete team/profile, wrong mode, non-captain, duplicate and closed registration blocked
+- [ ] Free registration confirmed
+- [ ] Paid registration remains pending and tournament cannot start while pending
+
+## Room credentials
+- [ ] Direct table access denied
+- [ ] Unauthorized/unregistered user denied
+- [ ] Registered captain and accepted team member denied before cutoff
+- [ ] Access opens exactly at scheduled start minus five minutes
+- [ ] Cancelled/completed tournament credentials not editable
+- [ ] No room password in notifications/logs
+
+## Results and points
+- [ ] Admin-only verified results
+- [ ] Duplicate result prevented
+- [ ] Placement/kill/prize validation
+- [ ] TDM winner prize-only and losing team points-only enforcement
+- [ ] Points awarded to each accepted team member
+- [ ] Leaderboard only reveals gaming name and points
+- [ ] My Results privacy
+- [ ] Correct result multiple times; point reversal/re-award balances
+- [ ] Audit records and correction notifications
+
+## Notifications and support
+- [ ] User reads only own notifications/tickets
+- [ ] Direct notification/support write/truncate privileges denied
+- [ ] Mark-read ownership enforcement
+- [ ] Registration, tournament, team, room, result notification recipients correct
+- [ ] Support registration ownership validation and 5/hour rate limit
+- [ ] Admin reply notifications; only admin can reply
+
+## Security
+- [ ] Anonymous and cross-user RLS denial across all private tables
+- [ ] No direct client writes to registrations, results, points, wallet, payments, room credentials, audit or admin allow-list
+- [ ] RPC execute privileges and auth checks
+- [ ] Admin bootstrap only via owner SQL
+- [ ] Invite hash secrecy, rotation and entropy
+- [ ] SQL injection, XSS, input length, concurrency and abuse tests
+- [ ] Supabase security advisor and dependency audit
+
+## Web/mobile
+- [ ] Responsive Android/iOS/mobile/tablet/desktop UI
+- [ ] Install PWA; offline shell; reconnect behavior
+- [ ] Web build workflow artifact
+- [ ] Android APK build and install; login/navigation and app icon
+- [ ] Room details on native app
+- [ ] Accessibility, loading/error states and browser compatibility
+
+## Release readiness
+- [ ] Legal/game-publisher/payment-provider review
+- [ ] Point redemption policy finalized and implemented
+- [ ] Payment/webhook, refund, reconciliation and payout system (only if approved)
+- [ ] Admin bootstrap completed
+- [ ] Final deployment and signed APK
