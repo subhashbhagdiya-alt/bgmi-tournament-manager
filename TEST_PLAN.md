@@ -20,6 +20,7 @@ Testing is intentionally deferred until development is complete.
 ## Tournament
 - [ ] Admin draft create/edit, publish, lock, reopen, start, complete, cancel
 - [ ] Map/mode/size/minimum rules and prize JSON
+- [ ] Registration deadline shown as closed in UI and server RPC rejects after deadline
 - [ ] Open/full status synchronization after registration/cancellation
 - [ ] Slot count and concurrency/race test
 - [ ] Solo registration; complete team registration
