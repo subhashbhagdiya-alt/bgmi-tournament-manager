@@ -671,6 +671,23 @@ export type Database = {
         }
         Returns: undefined
       }
+      admin_update_tournament: {
+        Args: {
+          p_entry_fee_paise: number
+          p_map: Database["public"]["Enums"]["tournament_map"]
+          p_max_teams: number
+          p_min_teams: number
+          p_mode: Database["public"]["Enums"]["tournament_mode"]
+          p_prize_structure: Json
+          p_registration_closes_at: string
+          p_rules?: Json
+          p_starts_at: string
+          p_team_size: number
+          p_title: string
+          p_tournament_id: string
+        }
+        Returns: undefined
+      }
       cancel_my_registration: {
         Args: { p_registration_id: string }
         Returns: undefined
