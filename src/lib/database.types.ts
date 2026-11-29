@@ -722,6 +722,7 @@ export type Database = {
         Args: never
         Returns: {
           entry_fee_paise: number
+          is_captain: boolean
           map: Database["public"]["Enums"]["tournament_map"]
           mode: Database["public"]["Enums"]["tournament_mode"]
           registration_id: string
