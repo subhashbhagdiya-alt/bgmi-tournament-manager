@@ -69,3 +69,5 @@ Migration `20261129152723_public_tournament_capacity_counts` exposes aggregate t
 Migration `20261129152955_team_member_registration_visibility` shows team registrations to accepted roster members so they can see status and request room credentials. Only captains can cancel team entries.
 
 Migration `20261129153149_admin_draft_tournament_edit` allows administrators to edit tournament details only while the tournament is still in draft status.
+
+Migration `20261129153400_restrict_admin_status_transitions` enforces explicit tournament lifecycle transitions and allows registration lock only from open/full status.
