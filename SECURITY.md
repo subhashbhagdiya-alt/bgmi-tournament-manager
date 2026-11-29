@@ -23,3 +23,6 @@ Do not publish exploitable details in a public issue. Report suspected vulnerabi
 ## Secret handling
 
 Use local environment variables for development and the hosting provider's encrypted environment-variable store for deployment. Commit only `.env.example` with placeholder values. Rotate any credential that is accidentally exposed; deleting the commit alone is not sufficient.
+
+## Database security-advisor notes
+The current Supabase advisor reports SECURITY DEFINER RPCs exposed to authenticated clients; these are intentional API entry points and must perform ownership/admin checks internally. The two anonymous SECURITY DEFINER RPCs `get_public_leaderboard` and `get_tournament_capacity` are public read-only features. Trigger-only notification/capacity functions have direct execute privileges revoked. Advisor output is not a substitute for the deferred penetration/authorization tests.
