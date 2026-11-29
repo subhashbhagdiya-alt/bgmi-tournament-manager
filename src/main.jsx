@@ -34,12 +34,6 @@ const prizePlans = mapPlans.flatMap(map => ['Solo','Duo','Squad'].map(mode => {
     })
   };
 }));
-const tournaments = [
- {name:'Livik Rush — Solo',mode:'Solo',map:'Livik',fee:'₹20',prize:'₹105',slots:'0/8 players',date:'Schedule pending',status:'Open'},
- {name:'Erangel Duo Clash',mode:'Duo',map:'Erangel',fee:'₹10/player',prize:'₹210',slots:'0/14 teams',date:'Schedule pending',status:'Open'},
- {name:'Miramar Squad Cup',mode:'Squad',map:'Miramar',fee:'₹10/player',prize:'₹420',slots:'0/14 teams',date:'Schedule pending',status:'Filling'},
- {name:'TDM Night 01',mode:'TDM',map:'TDM',fee:'₹10/player',prize:'₹60',slots:'6/8',date:'Today · 9:00 PM',status:'Open'}
-];
 function App(){
  const [tab,setTab]=useState('Overview'); const [filter,setFilter]=useState('All');
  const [session,setSession]=useState(null); const [authLoading,setAuthLoading]=useState(true); const [authOpen,setAuthOpen]=useState(false);
@@ -59,7 +53,6 @@ function App(){
   return ()=>{alive=false;subscription.unsubscribe();};
  },[]);
  const tabs=['Overview','Tournaments','Prize Pool','Leaderboard','My Teams','My Registrations','My Profile','Admin'];
- const visible=tournaments.filter(t=>filter==='All'||t.mode===filter);
  return <div className="app">
   <aside className="sidebar"><div className="brand"><span className="logo">B</span><div><b>BGMI ARENA</b><small>TOURNAMENT HUB</small></div></div>
    <div className="nav-label">MENU</div>{tabs.map(x=><button className={'nav '+(tab===x?'active':'')} onClick={()=>setTab(x)} key={x}><span>{({'Overview':'⌂','Tournaments':'🏆','Prize Pool':'💰','Leaderboard':'📊','My Teams':'👥','My Registrations':'📋','My Profile':'👤','Admin':'🔐'})[x]}</span>{x}</button>)}
@@ -152,7 +145,7 @@ function GamingProfile({session}){
  return <section className="profile-form-card"><div className="account-email">Signed in as <strong>{session.user.email}</strong></div>{loading?<p>Loading your profile…</p>:<form onSubmit={save}><label>BGMI Gaming UID<input inputMode="numeric" value={gamingUid} onChange={e=>setGamingUid(e.target.value.replace(/\D/g,''))} placeholder="Enter 5–20 digit UID" minLength="5" maxLength="20" required/></label><label>BGMI Gaming Name<input value={gamingName} onChange={e=>setGamingName(e.target.value)} placeholder="Your in-game name" minLength="2" maxLength="40" required/></label><button className="primary" disabled={busy}>{busy?'Saving…':'Save player profile'}</button></form>}{error&&<div className="auth-error">{error}</div>}{message&&<div className="auth-message">{message}</div>}<p className="privacy-note">Your details are stored against your signed-in user ID. Database Row Level Security restricts access to your own player profile.</p></section>;
 }
 function Stat({label,value,icon}){return <div className="stat"><span>{icon}</span><div><small>{label}</small><strong>{value}</strong></div></div>}
-function TournamentList({list}){return <div className="tournaments">{list.map((t)=><div className="tournament" key={t.name}><div className="t-icon">{t.mode==='Solo'?'🎯':t.mode==='Duo'?'👥':t.mode==='Squad'?'🛡️':'⚔️'}</div><div className="t-main"><b>{t.name}</b><small>{t.map} · {t.date}</small></div><div className="t-info"><small>ENTRY</small><b>{t.fee}</b></div><div className="t-info"><small>PRIZE</small><b>{t.prize}</b></div><div className="t-info slots"><small>SLOTS</small><b>{t.slots}</b></div><span className={'status '+t.status.toLowerCase()}>{t.status}</span><button className="join" onClick={()=>alert('Demo only: registration and payment are not connected yet.')}>Join <span>→</span></button></div>)}</div>}
+
 createRoot(document.getElementById('root')).render(<App/>);
 
 function TournamentBrowser({session,filter,setFilter}){
