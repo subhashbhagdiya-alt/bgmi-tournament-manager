@@ -61,7 +61,7 @@ See [TEST_PLAN.md](./TEST_PLAN.md). Tests are intentionally not run until develo
 ## Pending before launch
 - Full functional, security, abuse and mobile testing (intentionally deferred until the remaining development is complete)
 - Admin account bootstrap after the owner's account exists
-- Points redemption thresholds and free-entry policy finalization
+- Free-entry redemption policy/eligibility review before release
 - Payment gateway/webhook verification, refunds, payout and financial reconciliation
 - Anti-cheat/fraud handling, complaints escalation and legal/game-publisher review
 - Final website deployment and release-signed Android build
