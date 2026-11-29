@@ -25,6 +25,7 @@ Testing is intentionally deferred until development is complete.
 - [ ] Slot count and concurrency/race test
 - [ ] Solo registration; complete team registration
 - [ ] Incomplete team/profile, wrong mode, non-captain, duplicate and closed registration blocked
+- [ ] Points history is private to owner, paginated/limited to latest 50
 - [ ] Redeem Solo 100 / Duo 200 / Squad 400 points, check balance decrement
 - [ ] Coupon ownership/mode/expiry/single-use validation and double-spend race
 - [ ] Coupon applied to matching tournament, zero-fee confirmed registration
