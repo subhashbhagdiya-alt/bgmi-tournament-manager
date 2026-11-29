@@ -87,3 +87,5 @@ Migration `20261129154119_gaming_profile_integrity_constraints` enforces UID for
 Migrations `20261129154213_admin_result_correction_workflow` and `20261129154228_repeated_result_correction_ledger_fix` allow admin result corrections with append-only points reversals and re-awards, including repeated corrections, while preserving audit logs and notifications.
 
 Result correction RPC reverses the net points from previous result versions and appends corrected awards, so repeated edits reconcile the append-only ledger rather than overwriting points history.
+
+Migrations `20261129154547_support_ticket_rate_limit` and `20261129154556_support_ticket_insert_argument_fix` add per-account ticket submission rate limiting (5/hour) and correct the category argument insertion.
