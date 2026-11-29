@@ -814,6 +814,16 @@ export type Database = {
         }[]
       }
       get_my_points: { Args: never; Returns: number }
+      get_my_points_history: {
+        Args: never
+        Returns: {
+          created_at: string
+          ledger_id: string
+          points: number
+          reason: string
+          reference: string
+        }[]
+      }
       get_my_registrations: {
         Args: never
         Returns: {
