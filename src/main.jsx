@@ -161,7 +161,7 @@ function TournamentBrowser({session,filter,setFilter}){
 function RegistrationPanel({session,onSignIn}){
  const [rows,setRows]=useState([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[message,setMessage]=useState(''),[rooms,setRooms]=useState({}),[points,setPoints]=useState(0);
  async function load(){if(!session||!supabase){setLoading(false);return;}setLoading(true);setError('');try{const {data,error}=await supabase.rpc('get_my_registrations');if(error)throw error;setRows(data||[]);}catch(e){setError(e.message||'Could not load registrations.');}finally{setLoading(false);}}
- useEffect(()=>{load();if(session&&supabase){supabase.rpc('get_my_points').then(({data})=>setPoints(Number(data||0));}},[session?.user?.id]);
+ useEffect(()=>{load();if(session&&supabase){supabase.rpc('get_my_points').then(({data})=>setPoints(Number(data||0)));}},[session?.user?.id]);
  async function revealRoom(id){setError('');try{const {data,error}=await supabase.rpc('get_my_tournament_room',{p_tournament_id:id});if(error)throw error;setRooms(prev=>({...prev,[id]:data?.[0]||null}));}catch(e){setError(e.message||'Room details not available yet.');}}
  async function cancel(id){try{const {error}=await supabase.rpc('cancel_my_registration',{p_registration_id:id});if(error)throw error;setMessage('Registration cancelled.');await load();}catch(e){setError(e.message||'Cancellation failed.');}}
  if(!session)return <div className="empty"><h2>Sign in required</h2><button className="primary" onClick={onSignIn}>Sign in / Sign up</button></div>;
