@@ -79,3 +79,5 @@ Migration `20261129153748_admin_registration_roster_view` returns gaming UID/nam
 Migration `20261129153847_transfer_captain_registration_ownership` moves the captain field on active team registrations together with the team ownership transfer so the new captain retains registration-management rights.
 
 Migration `20261129153935_room_and_open_status_guards` ensures reopening a full tournament returns it to full when its slots remain occupied and prevents room credential edits on finalized tournaments.
+
+Migration `20261129154000_team_join_notifications` notifies captains and other roster members when someone joins a team.
