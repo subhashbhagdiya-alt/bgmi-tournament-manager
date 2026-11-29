@@ -20,6 +20,7 @@ A responsive BGMI tournament website and installable Android/PWA app with Supaba
 - Public points leaderboard and player result history
 - In-app notifications for registrations, tournament status, room schedule and results
 - Player support tickets with admin replies
+- Public privacy notice and community rules/terms pages
 
 ## Security
 - Admin is an owner-controlled database allow-list. No self-admin endpoint.
