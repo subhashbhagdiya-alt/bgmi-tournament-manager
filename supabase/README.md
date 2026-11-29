@@ -18,6 +18,7 @@ Project: `ztveuftgtgmaallxnabo` (Mumbai region). Applied migrations:
 - `20261129152046_capacity_trigger_return_safe`
 - `20261129152158_team_roster_management`
 - `20261129152257_in_app_notifications`
+- `20261129152504_registration_and_room_notifications`
 
 The original SQL files for the first six applied migrations are absent from this repository. Do not recreate or replay guessed historical migrations. Review live catalog state before structural changes and keep all new incremental migrations versioned.
 
@@ -56,3 +57,5 @@ User-scoped notifications are created for registrations, tournament status chang
 
 ## Not ready for real-money launch
 Payment gateway/webhook verification, refunds, financial reconciliation, payouts, legal review, points redemption policy and anti-fraud workflows remain pending. No real payments are enabled.
+
+Migration `20261129152504_registration_and_room_notifications` also notifies roster members when registrations change status and when room credentials are scheduled. The notification includes the server-defined reveal time, not the room password.
