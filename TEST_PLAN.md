@@ -24,6 +24,11 @@ Testing is intentionally deferred until development is complete.
 - [ ] Slot count and concurrency/race test
 - [ ] Solo registration; complete team registration
 - [ ] Incomplete team/profile, wrong mode, non-captain, duplicate and closed registration blocked
+- [ ] Redeem Solo 100 / Duo 200 / Squad 400 points, check balance decrement
+- [ ] Coupon ownership/mode/expiry/single-use validation and double-spend race
+- [ ] Coupon applied to matching tournament, zero-fee confirmed registration
+- [ ] TDM coupon redemption rejected
+- [ ] Cancel redeemed-coupon registration; verify documented no-refund policy
 - [ ] Free registration confirmed
 - [ ] Paid registration remains pending and tournament cannot start while pending
 
