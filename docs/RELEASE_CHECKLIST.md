@@ -25,6 +25,7 @@ This document is an operator checklist. Do not treat any unchecked item as compl
 - Confirm Git repository is the intended project and production branch is `main`.
 - Environment variables: `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` on Production, Preview and Development.
 - Publishable/anon keys are browser-visible by design. Never add service-role keys or database passwords to Vite variables.
+- Current development pause: Ignore Build Step is `exit 0` to skip deployments. Clear it only for the final launch.
 - Before production launch, verify deployment protection/SSO does not block public custom-domain traffic. Do not disable protection on preview deployments without a reason.
 - Deployment remains intentionally paused until development and testing are complete.
 
