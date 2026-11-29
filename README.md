@@ -8,7 +8,7 @@ A responsive BGMI tournament website and installable Android/PWA app with Supaba
 - Android: Capacitor wrapper configured; manual GitHub Actions workflow creates a debug APK artifact (not release-signed)
 
 ## Implemented modules
-- Email signup/login and private BGMI profile (Gaming UID + Gaming Name)
+- Email signup/login, password recovery (email link → authenticated password update), and private BGMI profile (Gaming UID + Gaming Name)
 - Duo, Squad and TDM teams: invite codes, captain rotation, leave/remove/transfer, roster lock during active entries
 - Tournament browsing from database; Solo/Duo/Squad/TDM modes
 - Map/prize charts for Livik, Erangel, Miramar; TDM uses TDM map
@@ -43,7 +43,7 @@ npm run preview
 ```
 
 ## Builds
-GitHub → Actions → **Build Web App** → Run workflow to build/download the static website artifact. For the Android APK, run **Build Android APK**. Both workflows are manual-only to conserve free CI minutes. Artifact retention is 14 days. CI builds a debug APK only; Play Store release requires signing and release configuration.
+GitHub → Actions → **Build Web App** → Run workflow to build/download the static website artifact. CI build is also manual-only to conserve free Actions minutes. For the Android APK, run **Build Android APK**. Both workflows are manual-only to conserve free CI minutes. Artifact retention is 14 days. CI builds a debug APK only; Play Store release requires signing and release configuration.
 
 ## Free-service controls
 - Vercel Git deployments are temporarily paused using the project's Ignore Build Step to avoid build-rate limits while development continues. The existing production deployment remains available but does not contain the latest code until final deployment is re-enabled.
