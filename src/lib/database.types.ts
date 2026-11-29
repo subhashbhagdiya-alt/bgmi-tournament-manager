@@ -659,6 +659,14 @@ export type Database = {
           points: number
         }[]
       }
+      get_tournament_capacity: {
+        Args: never
+        Returns: {
+          active_count: number
+          confirmed_count: number
+          tournament_id: string
+        }[]
+      }
       is_app_admin: { Args: never; Returns: boolean }
       join_team_by_code: { Args: { p_invite_code: string }; Returns: Json }
       leave_team: { Args: { p_team_id: string }; Returns: undefined }
