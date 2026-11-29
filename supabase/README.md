@@ -45,6 +45,8 @@ Project: `ztveuftgtgmaallxnabo` (Mumbai region). Applied migrations:
 
 The original SQL files for the first six applied migrations are absent from this repository. Do not recreate or replay guessed historical migrations. Review live catalog state before structural changes and keep all new incremental migrations versioned.
 
+See [SCHEMA_STATUS.md](./SCHEMA_STATUS.md) for a live catalog inventory and security-advisor snapshot. It is documentation, not a database restore.
+
 ## Security rules
 - Never commit service-role keys.
 - Financial writes must stay server-side; clients cannot write wallet, payment, points, results, or audit data.
