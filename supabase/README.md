@@ -14,9 +14,10 @@ The connected Supabase project is `ztveuftgtgmaallxnabo` (Mumbai region). Its mi
 - `20261129145810_set_tdm_team_roster_to_four`
 - `20261129151259_admin_tournament_registration_system`
 - `20261129151611_allow_registration_reentry_after_cancel`
-- `20261129152046_capacity_status_and_start_requirements`
+- `20261129151716_capacity_status_and_start_requirements`
 - `20261129151820_admin_results_and_leaderboard`
 - `20261129151859_award_team_points_and_unique_leaderboard`
+- `20261129152046_capacity_status_and_start_requirements`
 - `20261129152046_capacity_status_and_start_requirements`
 
 **Migration history note:** The original SQL source files for the first six applied migrations are not present in this repository. The latest incremental migration `supabase/migrations/20261129145419_secure_team_creation_and_invites.sql` is version-controlled. Do not fabricate or replay guessed historical migrations against the live database. Before further structural changes, reconstruct and review a verified baseline/snapshot from the live catalog and document a clean migration workflow.
@@ -61,3 +62,5 @@ Migration `20261129151716_capacity_status_and_start_requirements` automatically 
 Admin result submission requires a confirmed registration and a live/completed tournament. It stores placement, kills, points and prize as verified records; it does not execute cash payouts. Points are added to the player's ledger, or every accepted team member for a team registration. Public leaderboard shows gaming name and aggregated points only. Results are currently immutable through the admin UI; corrections require a controlled owner-level process until a correction workflow is added.
 
 Migration `20261129151912_capacity_trigger_return_safe` uses explicit trigger operation handling in the capacity synchronization trigger.
+
+Migration `20261129152046_capacity_status_and_start_requirements` corrects the trigger function to use explicit trigger event handling.
