@@ -12,6 +12,8 @@ The connected Supabase project is `ztveuftgtgmaallxnabo` (Mumbai region). Its mi
 - `20261129135430_explicit_deny_direct_room_credential_access`
 - `20261129145419_secure_team_creation_and_invites`
 - `20261129145810_set_tdm_team_roster_to_four`
+- `20261129151259_admin_tournament_registration_system`
+- `20261129151611_allow_registration_reentry_after_cancel`
 
 **Migration history note:** The original SQL source files for the first six applied migrations are not present in this repository. The latest incremental migration `supabase/migrations/20261129145419_secure_team_creation_and_invites.sql` is version-controlled. Do not fabricate or replay guessed historical migrations against the live database. Before further structural changes, reconstruct and review a verified baseline/snapshot from the live catalog and document a clean migration workflow.
 
@@ -27,7 +29,7 @@ The connected Supabase project is `ztveuftgtgmaallxnabo` (Mumbai region). Its mi
 - Test RLS and function authorization with multiple identities before launch.
 ## Admin + tournament registration (2026-11-29)
 
-Migration `20261129162000_admin_tournament_registration_system` adds:
+Migration `20261129151259_admin_tournament_registration_system` adds:
 - `app_admins` allow-list (RLS enabled; direct client access revoked).
 - `is_app_admin()` server-side authorization.
 - Admin-only tournament draft creation/status changes/room credential updates and audit records.
