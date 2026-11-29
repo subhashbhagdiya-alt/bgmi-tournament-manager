@@ -20,7 +20,8 @@ Last reviewed: 2026-11-29
 - [x] Player game profile table exists for BGMI Gaming UID and Gaming Name.
 - [x] Private tournament room credential table and five-minute reveal authorization RPC exist.
 - [x] Direct client access to private room credentials is denied.
-- [ ] Original Supabase migration SQL is not yet present in GitHub; migration history names and a live-schema type snapshot are documented. Do not make further DDL changes until a verified baseline is reconstructed.
+- [x] Latest incremental team-security migration is applied and version-controlled (`20261129145419_secure_team_creation_and_invites`).
+- [ ] Original SQL source for the first six historical migrations is still missing; reconstruct a verified baseline before future structural changes.
 
 ## Implemented tournament rules in the prototype
 
@@ -37,16 +38,17 @@ Last reviewed: 2026-11-29
 - [ ] Replace demo tournament/player/leaderboard/wallet data with backend reads.
 - [x] Add Supabase email sign-up, sign-in, sign-out, and persisted-session handling in the frontend (live account flow still needs manual verification).
 - [x] Add authenticated BGMI Gaming UID and Gaming Name form with client-side validation and user-scoped upsert (live save/read still needs manual verification).
-- [ ] Implement team creation, invitations, acceptance, and roster limits.
+- [x] Add secure team creation, invite-code join, captain invite rotation, and server-side roster capacity checks (Duo 2 / Squad 4 / TDM 8).
+- [ ] Manually test team creation/join/rotation with two real authenticated accounts and verify unauthorized access is denied.
 - [ ] Implement tournament registration with server-side capacity checks.
 - [ ] Show room ID/password only through the authorized RPC after reveal time.
 - [ ] Remove the fake Admin Preview toggle and all demo-only controls before public release.
 - [ ] Add loading, empty, and error states.
 
 ### Backend and financial security
-- [ ] Reconstruct and review a verified SQL baseline from the live database before any further DDL; then version-control all future migrations.
-- [ ] Test RLS with multiple users, unauthenticated users, team captains, accepted members, and unrelated users.
-- [ ] Resolve/document the Supabase Security Advisor warning for the SECURITY DEFINER room-access RPC; retain fixed search_path and strict authorization tests.
+- [ ] Reconstruct and review the six missing historical SQL migrations from the live database before future structural changes; version-control all future migrations.
+- [ ] Test RLS/RPC authorization with multiple users, unauthenticated users, team captains, accepted members, and unrelated users.
+- [ ] Review the five Supabase Security Advisor warnings for authenticated SECURITY DEFINER RPCs (four team RPCs plus room-access RPC); fixed search_path and explicit auth/ownership checks are implemented, but multi-user authorization tests remain pending.
 - [ ] Implement trusted admin authorization; never let users promote themselves through profile updates.
 - [ ] Implement server-side registration, pricing, capacity, cancellation, refunds, points, and payouts.
 - [ ] Integrate a compliant payment provider with signed webhook verification, idempotency, and reconciliation.
