@@ -59,11 +59,15 @@ See [TEST_PLAN.md](./TEST_PLAN.md). Tests are intentionally not run until develo
 - Points are debited through an append-only ledger and registration is confirmed at ₹0 when a coupon is used.
 
 ## Pending before launch
-- Full functional, security, abuse and mobile testing (intentionally deferred until the remaining development is complete)
-- Admin account bootstrap after the owner's account exists
-- Free-entry redemption policy/eligibility review before release
+- Full functional, security, abuse and mobile testing (deferred until remaining development is complete)
+- Admin account bootstrap after the owner's account exists (owner-only SQL; see `docs/RELEASE_CHECKLIST.md`)
+- Supabase Auth recovery Site URL / redirect allowlist configuration
+- Verified clean-schema restore baseline; historical first six migration sources are missing
+- Validate point redemption rules and coupon eligibility in final tests (policy is documented in `public/terms.html`)
 - Payment gateway/webhook verification, refunds, payout and financial reconciliation
 - Anti-cheat/fraud handling, complaints escalation and legal/game-publisher review
 - Final website deployment and release-signed Android build
 
 Paid tournaments are not enabled for real-money collection.
+
+Owner setup, Auth recovery redirect settings, Vercel release controls, points policy and schema-reconstruction steps: [Release Checklist](./docs/RELEASE_CHECKLIST.md).
