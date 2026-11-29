@@ -4,7 +4,7 @@ Testing is intentionally deferred until development is complete.
 
 ## Accounts and profiles
 - [ ] Sign up, email verification, sign in, sign out, expired session
-- [ ] Password reset email send, expiry, redirect allow-list and recovery flow
+- [ ] Password reset email send, expiry, redirect allow-list, PASSWORD_RECOVERY callback, confirmation mismatch, and updateUser recovery flow
 - [ ] Profile save and reload
 - [ ] UID format/length and IGN length validation
 - [ ] Duplicate BGMI UID blocked across accounts
@@ -87,6 +87,7 @@ Testing is intentionally deferred until development is complete.
 - [ ] Bootstrap on a separate disposable Supabase project; replay incremental migrations and compare catalog
 
 ## Privacy and account requests
+- [ ] Password recovery callback opens recovery UI even if auth modal was already open
 - [ ] Privacy ticket category can be submitted by signed-in user
 - [ ] Privacy tickets remain owner-scoped and admin-visible only
 - [ ] Admin reply/resolution for access, correction and deletion request
