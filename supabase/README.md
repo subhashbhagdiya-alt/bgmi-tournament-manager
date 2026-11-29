@@ -93,3 +93,5 @@ Migrations `20261129154547_support_ticket_rate_limit` and `20261129154556_suppor
 Migration `20261129154704_tdm_tournament_minimum_two_teams` prevents creating TDM events with fewer than two 4-player teams.
 
 Points redemption thresholds: Solo 100, Duo 200, Squad 400. A coupon is user-bound, mode-bound, expires after 90 days, can only be used once, and grants a confirmed zero-fee registration on a matching event. TDM is excluded. Points are deducted in an append-only ledger and redemption is audited. Cancellation does not automatically refund points/coupon. These workflows are implemented but remain untested.
+
+Admin audit viewer RPC `admin_list_audit_logs` exposes the latest 100 audit events only to app-admin accounts, read-only, for review.
