@@ -606,6 +606,17 @@ export type Database = {
         }
         Returns: Json
       }
+      get_my_match_results: {
+        Args: never
+        Returns: {
+          kills: number
+          placement: number
+          points: number
+          prize_paise: number
+          tournament_title: string
+          verified_at: string
+        }[]
+      }
       get_my_notifications: {
         Args: never
         Returns: {
