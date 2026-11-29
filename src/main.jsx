@@ -36,7 +36,7 @@ const prizePlans = mapPlans.flatMap(map => ['Solo','Duo','Squad'].map(mode => {
 }));
 function App(){
  const [tab,setTab]=useState('Overview'); const [filter,setFilter]=useState('All');
- const [session,setSession]=useState(null); const [authLoading,setAuthLoading]=useState(true); const [authOpen,setAuthOpen]=useState(false);
+ const [session,setSession]=useState(null); const [authLoading,setAuthLoading]=useState(true); const [authOpen,setAuthOpen]=useState(false); const [authRecovery,setAuthRecovery]=useState(false);
  const [installPrompt,setInstallPrompt]=useState(null); const [installNotice,setInstallNotice]=useState(''); const [isInstalled,setIsInstalled]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(display-mode: standalone)').matches);
  useEffect(()=>{
   if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(()=>{});}
@@ -49,7 +49,7 @@ function App(){
   if(!supabase){setAuthLoading(false);return;}
   let alive=true;
   supabase.auth.getSession().then(({data})=>{if(alive){setSession(data.session);setAuthLoading(false);}});
-  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,nextSession)=>setSession(nextSession));
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((event,nextSession)=>{setSession(nextSession);if(event==='PASSWORD_RECOVERY'){setAuthRecovery(true);setAuthOpen(true);}});
   return ()=>{alive=false;subscription.unsubscribe();};
  },[]);
  const tabs=['Overview','Tournaments','Prize Pool','Leaderboard','My Teams','My Registrations','My Results','Support','Notifications','My Profile','Admin'];
@@ -70,15 +70,23 @@ function App(){
   {tab==='My Teams'&&<TeamManager session={session} onSignIn={()=>setAuthOpen(true)} onProfile={()=>setTab('My Profile')}/>}{tab==='My Registrations'&&<RegistrationPanel session={session} onSignIn={()=>setAuthOpen(true)}/>}{tab==='My Results'&&<MyResults session={session} onSignIn={()=>setAuthOpen(true)}/>}{tab==='Support'&&<SupportPanel session={session} onSignIn={()=>setAuthOpen(true)}/>}{tab==='Notifications'&&<NotificationPanel session={session} onSignIn={()=>setAuthOpen(true)}/>}{tab==='Admin'&&<AdminPanel session={session} onSignIn={()=>setAuthOpen(true)}/>}
   {tab==='My Profile'&&<><div className="page-title"><h1>Player Profile</h1><p>Save your BGMI Gaming UID and in-game name to your private account profile.</p></div>{session?<GamingProfile session={session}/>:<div className="empty"><div>🔐</div><h3>Sign in required</h3><p>Sign in before saving your BGMI player details.</p><button className="primary" onClick={()=>setAuthOpen(true)}>Sign in / Sign up</button></div>}</>}
   <footer>BGMI ARENA <span>Community tournament prototype · Play fair, compete responsibly.</span><nav className="footer-links"><a href="/privacy.html">Privacy</a><a href="/terms.html">Rules & Terms</a><a href="https://github.com/subhashbhagdiya-alt/bgmi-tournament-manager" target="_blank" rel="noreferrer">GitHub</a></nav></footer>
- </main>{authOpen&&<AuthModal onClose={()=>setAuthOpen(false)} onSuccess={()=>setAuthOpen(false)}/>}</div>
+ </main>{authOpen&&<AuthModal initialMode={authRecovery?'recovery':'signin'} onClose={()=>{setAuthOpen(false);setAuthRecovery(false);}} onSuccess={()=>{setAuthOpen(false);setAuthRecovery(false);}}/>}</div>
 }
-function AuthModal({onClose,onSuccess}){
- const [mode,setMode]=useState('signin'); const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [busy,setBusy]=useState(false); const [message,setMessage]=useState(''); const [error,setError]=useState('');
- async function resetPassword(){setBusy(true);setError('');setMessage('');try{if(!supabase)throw new Error('Authentication is not configured.');const {error}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:window.location.origin});if(error)throw error;setMessage('Password reset email sent if this address has an account. Check your inbox.');}catch(err){setError(err.message||'Could not send reset email.');}finally{setBusy(false);}}
+function AuthModal({initialMode='signin',onClose,onSuccess}){
+ const [mode,setMode]=useState(initialMode); const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [confirmPassword,setConfirmPassword]=useState(''); const [busy,setBusy]=useState(false); const [message,setMessage]=useState(''); const [error,setError]=useState('');
+ async function resetPassword(){setBusy(true);setError('');setMessage('');try{if(!supabase)throw new Error('Authentication is not configured.');const {error}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:window.location.origin});if(error)throw error;setMessage('If this email is registered, a reset link has been sent. Check your inbox and spam folder.');}catch(err){setError(err.message||'Could not send reset email.');}finally{setBusy(false);}}
  async function submit(e){
   e.preventDefault();setBusy(true);setError('');setMessage('');
   try{
    if(!isSupabaseConfigured||!supabase)throw new Error('Authentication is not configured. Check deployment environment variables.');
+   if(mode==='recovery'){
+    if(password!==confirmPassword)throw new Error('Passwords do not match.');
+    const {error}=await supabase.auth.updateUser({password});
+    if(error)throw error;
+    setMessage('Password updated successfully. Your recovery session is active; close this window to continue.');
+    setPassword('');setConfirmPassword('');
+    return;
+   }
    const result=mode==='signin'
     ? await supabase.auth.signInWithPassword({email:email.trim(),password})
     : await supabase.auth.signUp({email:email.trim(),password});
@@ -88,7 +96,8 @@ function AuthModal({onClose,onSuccess}){
   }catch(err){setError(err.message||'Authentication failed. Please try again.');}
   finally{setBusy(false);}
  }
- return <div className="auth-backdrop" role="presentation"><section className="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button className="auth-close" onClick={onClose} aria-label="Close">×</button><span className="eyebrow">BGMI ARENA ACCOUNT</span><h2 id="auth-title">{mode==='signin'?'Welcome back':'Create your account'}</h2><p>Use your email to securely access your player profile.</p>{!isSupabaseConfigured&&<div className="auth-error">Backend configuration is missing. Sign-in is unavailable until deployment environment variables are set.</div>}<form onSubmit={submit}><label>Email<input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" required maxLength="254"/></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==='signin'?'current-password':'new-password'} required minLength="8" maxLength="128"/></label><button className="primary auth-submit" disabled={busy||!isSupabaseConfigured}>{busy?'Please wait…':mode==='signin'?'Sign in':'Create account'}</button></form>{error&&<div className="auth-error">{error}</div>}{message&&<div className="auth-message">{message}</div>}<button className="auth-switch" onClick={()=>{setMode(mode==='signin'?'signup':'signin');setError('');setMessage('');}}>{mode==='signin'?'New player? Create an account':'Already registered? Sign in'}</button><button className="auth-switch" type="button" disabled={busy||!email.trim()} onClick={resetPassword}>Forgot password? Send reset email</button></section></div>;
+ const recovery=mode==='recovery';
+ return <div className="auth-backdrop" role="presentation"><section className="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button className="auth-close" onClick={onClose} aria-label="Close">×</button><span className="eyebrow">BGMI ARENA ACCOUNT</span><h2 id="auth-title">{recovery?'Set a new password':mode==='signin'?'Welcome back':'Create your account'}</h2><p>{recovery?'Choose a new password for your account.':'Use your email to securely access your player profile.'}</p>{!isSupabaseConfigured&&<div className="auth-error">Backend configuration is missing. Sign-in is unavailable until deployment environment variables are set.</div>}<form onSubmit={submit}>{!recovery&&<label>Email<input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" required maxLength="254"/></label>}<label>{recovery?'New password':'Password'}<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==='signin'?'current-password':'new-password'} required minLength="8" maxLength="128"/></label>{recovery&&<label>Confirm new password<input type="password" value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} autoComplete="new-password" required minLength="8" maxLength="128"/></label>}<button className="primary auth-submit" disabled={busy||!isSupabaseConfigured}>{busy?'Please wait…':recovery?'Update password':mode==='signin'?'Sign in':'Create account'}</button></form>{error&&<div className="auth-error">{error}</div>}{message&&<div className="auth-message">{message}</div>}{!recovery&&<><button className="auth-switch" onClick={()=>{setMode(mode==='signin'?'signup':'signin');setError('');setMessage('');}}>{mode==='signin'?'New player? Create an account':'Already registered? Sign in'}</button><button className="auth-switch" type="button" disabled={busy||!email.trim()} onClick={resetPassword}>Forgot password? Send reset email</button></>}{recovery&&<button className="auth-switch" onClick={onClose}>Close and continue</button>}</section></div>;
 }
 
 function TeamManager({session,onSignIn,onProfile}){
