@@ -649,6 +649,19 @@ export type Database = {
           team_name: string
         }[]
       }
+      admin_list_audit_logs: {
+        Args: never
+        Returns: {
+          action: string
+          actor_user_id: string
+          created_at: string
+          details: Json
+          entity_id: string
+          entity_type: string
+          log_id: number
+          request_id: string
+        }[]
+      }
       admin_list_match_results: {
         Args: never
         Returns: {
