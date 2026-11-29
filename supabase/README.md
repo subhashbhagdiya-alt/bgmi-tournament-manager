@@ -10,8 +10,9 @@ The connected Supabase project is `ztveuftgtgmaallxnabo` (Mumbai region). Its mi
 - `20261129135409_gaming_profiles_and_private_room_credentials`
 - `20261129135421_auto_reveal_room_details_five_minutes_before_match`
 - `20261129135430_explicit_deny_direct_room_credential_access`
+- `20261129145419_secure_team_creation_and_invites`
 
-**Important:** Supabase reports the migration versions/names, but the original SQL source files are not present in this repository. Do not fabricate historical migration files or replay a guessed baseline against the existing database. Before the next schema change, reconstruct and review the baseline SQL from the live catalog, then add a verified baseline/snapshot and a clean migration workflow. Until then, treat the live database as an existing managed schema and do not make further DDL changes.
+**Migration history note:** The original SQL source files for the first six applied migrations are not present in this repository. The latest incremental migration `supabase/migrations/20261129145419_secure_team_creation_and_invites.sql` is version-controlled. Do not fabricate or replay guessed historical migrations against the live database. Before further structural changes, reconstruct and review a verified baseline/snapshot from the live catalog and document a clean migration workflow.
 
 ## Generated types
 
