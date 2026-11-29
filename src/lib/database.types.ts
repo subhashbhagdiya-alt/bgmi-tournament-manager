@@ -325,6 +325,59 @@ export type Database = {
           },
         ]
       }
+      support_tickets: {
+        Row: {
+          admin_response: string | null
+          category: string
+          created_at: string
+          id: string
+          message: string
+          registration_id: string | null
+          responded_at: string | null
+          responded_by: string | null
+          status: string
+          subject: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          admin_response?: string | null
+          category: string
+          created_at?: string
+          id?: string
+          message: string
+          registration_id?: string | null
+          responded_at?: string | null
+          responded_by?: string | null
+          status?: string
+          subject: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_response?: string | null
+          category?: string
+          created_at?: string
+          id?: string
+          message?: string
+          registration_id?: string | null
+          responded_at?: string | null
+          responded_by?: string | null
+          status?: string
+          subject?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_tickets_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: false
+            referencedRelation: "registrations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       team_members: {
         Row: {
           created_at: string
@@ -544,6 +597,29 @@ export type Database = {
           team_name: string
         }[]
       }
+      admin_list_support_tickets: {
+        Args: never
+        Returns: {
+          admin_response: string | null
+          category: string
+          created_at: string
+          id: string
+          message: string
+          registration_id: string | null
+          responded_at: string | null
+          responded_by: string | null
+          status: string
+          subject: string
+          updated_at: string
+          user_id: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "support_tickets"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       admin_list_tournaments: {
         Args: never
         Returns: {
@@ -580,6 +656,10 @@ export type Database = {
         }
         Returns: string
       }
+      admin_reply_support_ticket: {
+        Args: { p_response: string; p_status: string; p_ticket_id: string }
+        Returns: undefined
+      }
       admin_set_room_credentials: {
         Args: { p_password: string; p_room_id: string; p_tournament_id: string }
         Returns: undefined
@@ -598,6 +678,15 @@ export type Database = {
       captain_remove_team_member: {
         Args: { p_team_id: string; p_user_id: string }
         Returns: undefined
+      }
+      create_support_ticket: {
+        Args: {
+          p_category: string
+          p_message: string
+          p_registration_id: string
+          p_subject: string
+        }
+        Returns: string
       }
       create_team: {
         Args: {
@@ -641,6 +730,20 @@ export type Database = {
           team_id: string
           tournament_id: string
           tournament_title: string
+        }[]
+      }
+      get_my_support_tickets: {
+        Args: never
+        Returns: {
+          admin_response: string
+          category: string
+          created_at: string
+          id: string
+          message: string
+          registration_id: string
+          status: string
+          subject: string
+          updated_at: string
         }[]
       }
       get_my_teams: { Args: never; Returns: Json }
