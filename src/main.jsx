@@ -74,6 +74,7 @@ function App(){
 }
 function AuthModal({onClose,onSuccess}){
  const [mode,setMode]=useState('signin'); const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [busy,setBusy]=useState(false); const [message,setMessage]=useState(''); const [error,setError]=useState('');
+ async function resetPassword(){setBusy(true);setError('');setMessage('');try{if(!supabase)throw new Error('Authentication is not configured.');const {error}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:window.location.origin});if(error)throw error;setMessage('Password reset email sent if this address has an account. Check your inbox.');}catch(err){setError(err.message||'Could not send reset email.');}finally{setBusy(false);}}
  async function submit(e){
   e.preventDefault();setBusy(true);setError('');setMessage('');
   try{
