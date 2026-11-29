@@ -592,6 +592,7 @@ export type Database = {
           entry_fee_paise: number
           gaming_name: string
           registration_id: string
+          roster: Json
           status: Database["public"]["Enums"]["registration_status"]
           team_id: string
           team_name: string
