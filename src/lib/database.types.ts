@@ -502,6 +502,18 @@ export type Database = {
         }
         Returns: string
       }
+      admin_get_registrations: {
+        Args: { p_tournament_id: string }
+        Returns: {
+          captain_user_id: string
+          entry_fee_paise: number
+          gaming_name: string
+          registration_id: string
+          status: Database["public"]["Enums"]["registration_status"]
+          team_id: string
+          team_name: string
+        }[]
+      }
       admin_list_tournaments: {
         Args: never
         Returns: {
@@ -528,6 +540,16 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      admin_record_match_result: {
+        Args: {
+          p_kills: number
+          p_placement: number
+          p_points: number
+          p_prize_paise: number
+          p_registration_id: string
+        }
+        Returns: string
+      }
       admin_set_room_credentials: {
         Args: { p_password: string; p_room_id: string; p_tournament_id: string }
         Returns: undefined
@@ -550,6 +572,7 @@ export type Database = {
         }
         Returns: Json
       }
+      get_my_points: { Args: never; Returns: number }
       get_my_registrations: {
         Args: never
         Returns: {
@@ -571,6 +594,13 @@ export type Database = {
           reveal_at: string
           room_id: string
           room_password: string
+        }[]
+      }
+      get_public_leaderboard: {
+        Args: never
+        Returns: {
+          player_name: string
+          points: number
         }[]
       }
       is_app_admin: { Args: never; Returns: boolean }
