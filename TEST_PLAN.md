@@ -81,6 +81,10 @@ Testing is intentionally deferred until development is complete.
 - [ ] Room details on native app
 - [ ] Accessibility, loading/error states and browser compatibility
 
+## Database reproducibility
+- [ ] Reconstruct a clean-project bootstrap from verified live catalog (tables, enums, constraints, policies, indexes, grants, functions, triggers)
+- [ ] Bootstrap on a separate disposable Supabase project; replay incremental migrations and compare catalog
+
 ## Release readiness
 - [ ] Legal/game-publisher/payment-provider review
 - [ ] Point redemption policy finalized and implemented
