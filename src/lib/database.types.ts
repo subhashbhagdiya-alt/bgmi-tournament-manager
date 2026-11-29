@@ -14,6 +14,24 @@ export type Database = {
   }
   public: {
     Tables: {
+      app_admins: {
+        Row: {
+          added_by: string | null
+          created_at: string
+          user_id: string
+        }
+        Insert: {
+          added_by?: string | null
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          added_by?: string | null
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       audit_logs: {
         Row: {
           action: string
@@ -468,12 +486,83 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_create_tournament: {
+        Args: {
+          p_entry_fee_paise: number
+          p_map: Database["public"]["Enums"]["tournament_map"]
+          p_max_teams: number
+          p_min_teams: number
+          p_mode: Database["public"]["Enums"]["tournament_mode"]
+          p_prize_structure: Json
+          p_registration_closes_at: string
+          p_rules?: Json
+          p_starts_at: string
+          p_team_size: number
+          p_title: string
+        }
+        Returns: string
+      }
+      admin_list_tournaments: {
+        Args: never
+        Returns: {
+          created_at: string
+          entry_fee_paise: number
+          id: string
+          map: Database["public"]["Enums"]["tournament_map"]
+          max_teams: number
+          min_teams: number
+          mode: Database["public"]["Enums"]["tournament_mode"]
+          prize_structure: Json
+          registration_closes_at: string | null
+          rules: Json
+          starts_at: string | null
+          status: Database["public"]["Enums"]["tournament_status"]
+          team_size: number
+          title: string
+          updated_at: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "tournaments"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      admin_set_room_credentials: {
+        Args: { p_password: string; p_room_id: string; p_tournament_id: string }
+        Returns: undefined
+      }
+      admin_set_tournament_status: {
+        Args: {
+          p_status: Database["public"]["Enums"]["tournament_status"]
+          p_tournament_id: string
+        }
+        Returns: undefined
+      }
+      cancel_my_registration: {
+        Args: { p_registration_id: string }
+        Returns: undefined
+      }
       create_team: {
         Args: {
           p_mode: Database["public"]["Enums"]["tournament_mode"]
           p_name: string
         }
         Returns: Json
+      }
+      get_my_registrations: {
+        Args: never
+        Returns: {
+          entry_fee_paise: number
+          map: Database["public"]["Enums"]["tournament_map"]
+          mode: Database["public"]["Enums"]["tournament_mode"]
+          registration_id: string
+          starts_at: string
+          status: Database["public"]["Enums"]["registration_status"]
+          team_id: string
+          tournament_id: string
+          tournament_title: string
+        }[]
       }
       get_my_teams: { Args: never; Returns: Json }
       get_my_tournament_room: {
@@ -484,7 +573,12 @@ export type Database = {
           room_password: string
         }[]
       }
+      is_app_admin: { Args: never; Returns: boolean }
       join_team_by_code: { Args: { p_invite_code: string }; Returns: Json }
+      register_for_tournament: {
+        Args: { p_team_id?: string; p_tournament_id: string }
+        Returns: string
+      }
       rotate_team_invite: { Args: { p_team_id: string }; Returns: Json }
     }
     Enums: {
