@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { initialState, reducer } from '../src/lib/reducer.js';
+import { initialState, isValidState, reducer } from '../src/lib/reducer.js';
 import {
   validateRegistration, displayStatus, filledSlots, entryCost, formatCountdown, validateTournament, sortedLeaderboard,
 } from '../src/lib/rules.js';
@@ -101,4 +101,15 @@ test('countdown formatting', () => {
 test('leaderboard sorts by points desc', () => {
   const out = sortedLeaderboard([{ name: 'b', points: 1 }, { name: 'a', points: 5 }]);
   assert.deepEqual(out.map((e) => e.name), ['a', 'b']);
+});
+
+test('isValidState rejects corrupted or tampered storage', () => {
+  const ok = initialState();
+  assert.equal(isValidState(ok), true);
+  assert.equal(isValidState(null), false);
+  assert.equal(isValidState({}), false);
+  assert.equal(isValidState({ ...ok, wallet: { ...ok.wallet, balance: -5 } }), false);
+  assert.equal(isValidState({ ...ok, wallet: { ...ok.wallet, balance: 'lots' } }), false);
+  assert.equal(isValidState({ ...ok, tournaments: [{ id: 1 }] }), false);
+  assert.equal(isValidState({ ...ok, leaderboard: [{ name: 'x', points: NaN }] }), false);
 });

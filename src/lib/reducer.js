@@ -19,6 +19,19 @@ export function initialState() {
   };
 }
 
+// Guards against corrupted or tampered browser storage crashing the app.
+export function isValidState(s) {
+  return Boolean(
+    s && typeof s === 'object'
+    && Array.isArray(s.tournaments) && Array.isArray(s.registrations) && Array.isArray(s.leaderboard)
+    && s.wallet && Number.isFinite(s.wallet.balance) && s.wallet.balance >= 0 && Array.isArray(s.wallet.transactions)
+    && s.profile && typeof s.profile.ign === 'string' && s.profile.ign.length > 0
+    && s.tournaments.every((t) => t && typeof t.id === 'string' && typeof t.name === 'string' && Number.isFinite(t.maxSlots) && !Number.isNaN(new Date(t.date).getTime()))
+    && s.registrations.every((r) => r && typeof r.tournamentId === 'string' && Array.isArray(r.players))
+    && s.leaderboard.every((e) => e && typeof e.name === 'string' && e.name.length > 0 && Number.isFinite(e.points)),
+  );
+}
+
 export function addPoints(leaderboard, name, points) {
   const key = name.toLowerCase();
   const idx = leaderboard.findIndex((e) => e.name.toLowerCase() === key);
