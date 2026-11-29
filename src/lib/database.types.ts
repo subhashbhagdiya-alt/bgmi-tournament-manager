@@ -65,6 +65,47 @@ export type Database = {
         }
         Relationships: []
       }
+      free_entry_coupons: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          mode: Database["public"]["Enums"]["tournament_mode"]
+          points_cost: number
+          registration_id: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          mode: Database["public"]["Enums"]["tournament_mode"]
+          points_cost: number
+          registration_id?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          mode?: Database["public"]["Enums"]["tournament_mode"]
+          points_cost?: number
+          registration_id?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "free_entry_coupons_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: false
+            referencedRelation: "registrations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       match_results: {
         Row: {
           created_at: string
@@ -820,8 +861,16 @@ export type Database = {
         Args: { p_notification_id: string }
         Returns: undefined
       }
+      redeem_points_for_free_entry: {
+        Args: { p_mode: Database["public"]["Enums"]["tournament_mode"] }
+        Returns: string
+      }
       register_for_tournament: {
-        Args: { p_team_id?: string; p_tournament_id: string }
+        Args: {
+          p_free_entry_coupon_id?: string
+          p_team_id: string
+          p_tournament_id: string
+        }
         Returns: string
       }
       rotate_team_invite: { Args: { p_team_id: string }; Returns: Json }
