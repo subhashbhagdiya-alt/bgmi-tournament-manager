@@ -14,13 +14,13 @@ Last reviewed: 2026-11-29
 
 - [x] GitHub repository exists and contains the React/Vite prototype.
 - [x] Vercel Git project is linked to this GitHub repository.
-- [x] Latest reviewed production deployment was READY for commit `c96f8346e0b78394f57947ea4024829cb7d0eada`.
+- [x] Vercel production deployment was READY for commit `a63524cdda1552a2d71c2d1bd7f0ff63f7fac849` at the latest review.
 - [x] Supabase project exists and was ACTIVE_HEALTHY at last check.
 - [x] Core tables have Row Level Security enabled.
 - [x] Player game profile table exists for BGMI Gaming UID and Gaming Name.
 - [x] Private tournament room credential table and five-minute reveal authorization RPC exist.
 - [x] Direct client access to private room credentials is denied.
-- [ ] Supabase SQL migrations have been fully mirrored into GitHub (required before further schema changes).
+- [ ] Original Supabase migration SQL is not yet present in GitHub; migration history names and a live-schema type snapshot are documented. Do not make further DDL changes until a verified baseline is reconstructed.
 
 ## Implemented tournament rules in the prototype
 
@@ -44,7 +44,7 @@ Last reviewed: 2026-11-29
 - [ ] Add loading, empty, and error states.
 
 ### Backend and financial security
-- [ ] Add version-controlled SQL migrations for every schema/policy/function change.
+- [ ] Reconstruct and review a verified SQL baseline from the live database before any further DDL; then version-control all future migrations.
 - [ ] Test RLS with multiple users, unauthenticated users, team captains, accepted members, and unrelated users.
 - [ ] Resolve/document the Supabase Security Advisor warning for the SECURITY DEFINER room-access RPC; retain fixed search_path and strict authorization tests.
 - [ ] Implement trusted admin authorization; never let users promote themselves through profile updates.
@@ -55,7 +55,7 @@ Last reviewed: 2026-11-29
 
 ### Quality and release
 - [ ] Add unit/integration tests for pricing calculations, registration limits, team rules, and access control.
-- [x] GitHub Actions CI production build passed for commit `ddf557f92f95f1fdea7d9891f454a260c171eddf`.
+- [x] GitHub Actions production build passed for commit `a63524cdda1552a2d71c2d1bd7f0ff63f7fac849` (run `46274130016`).
 - [ ] Add dependency/security scanning and review findings.
 - [ ] Validate mobile UX and accessibility.
 - [ ] Complete legal, publisher-policy, and payment-provider compliance review before paid launch.
