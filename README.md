@@ -50,6 +50,9 @@ GitHub → Actions → **Build Web App** → Run workflow to build/download the 
 - Android APK build is manual-only to conserve GitHub Actions minutes.
 - Supabase is on the Free plan; no billing is enabled.
 
+## Final test plan
+See [TEST_PLAN.md](./TEST_PLAN.md). Tests are intentionally not run until development is complete.
+
 ## Pending before launch
 - Full functional, security, abuse and mobile testing (intentionally deferred until the remaining development is complete)
 - Admin account bootstrap after the owner's account exists
