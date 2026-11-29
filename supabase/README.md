@@ -76,4 +76,4 @@ Migration `20261129153629_revoke_excess_notification_ticket_grants` removes exce
 
 Migration `20261129153748_admin_registration_roster_view` returns gaming UID/name and roster details only through an admin-authorized registration listing RPC for verification.
 
-Migration `20261129153811_transfer_captain_registration_ownership` moves the captain field on active team registrations together with the team ownership transfer so the new captain retains registration-management rights.
+Migration `20261129153847_transfer_captain_registration_ownership` moves the captain field on active team registrations together with the team ownership transfer so the new captain retains registration-management rights.
