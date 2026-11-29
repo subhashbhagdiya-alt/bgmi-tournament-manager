@@ -46,7 +46,7 @@ npm run preview
 GitHub → Actions → **Build Web App** → Run workflow to build/download the static website artifact. CI build is also manual-only to conserve free Actions minutes. For the Android APK, run **Build Android APK**. Both workflows are manual-only to conserve free CI minutes. Artifact retention is 14 days. CI builds a debug APK only; Play Store release requires signing and release configuration.
 
 ## Free-service controls
-- Vercel Git deployments are temporarily paused using the project's Ignore Build Step to avoid build-rate limits while development continues. The existing production deployment remains available but does not contain the latest code until final deployment is re-enabled.
+- Vercel Git deployments are temporarily paused on the new project using Ignore Build Step (`exit 0`) to avoid unintended deployment and conserve Free build usage; clear this setting only at final launch. The existing production deployment remains available but does not contain the latest code until final deployment is re-enabled.
 - Android APK build is manual-only to conserve GitHub Actions minutes.
 - Supabase is on the Free plan; no billing is enabled.
 
