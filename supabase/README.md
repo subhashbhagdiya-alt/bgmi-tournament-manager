@@ -11,6 +11,7 @@ The connected Supabase project is `ztveuftgtgmaallxnabo` (Mumbai region). Its mi
 - `20261129135421_auto_reveal_room_details_five_minutes_before_match`
 - `20261129135430_explicit_deny_direct_room_credential_access`
 - `20261129145419_secure_team_creation_and_invites`
+- `20261129145810_set_tdm_team_roster_to_four`
 
 **Migration history note:** The original SQL source files for the first six applied migrations are not present in this repository. The latest incremental migration `supabase/migrations/20261129145419_secure_team_creation_and_invites.sql` is version-controlled. Do not fabricate or replay guessed historical migrations against the live database. Before further structural changes, reconstruct and review a verified baseline/snapshot from the live catalog and document a clean migration workflow.
 
