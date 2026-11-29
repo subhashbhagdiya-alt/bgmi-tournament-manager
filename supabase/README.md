@@ -41,7 +41,7 @@ Project: `ztveuftgtgmaallxnabo` (Mumbai region). Applied migrations:
 - `20261129154953_free_entry_coupon_reference_and_registration_rpc_cleanup`
 - `20261129155242_admin_audit_log_view_rpc`
 - `20261129155442_revoke_direct_trigger_function_execution`
-- `20261129155531_player_points_history_rpc`
+- `20261129155538_player_points_history_rpc`
 
 The original SQL files for the first six applied migrations are absent from this repository. Do not recreate or replay guessed historical migrations. Review live catalog state before structural changes and keep all new incremental migrations versioned.
 
