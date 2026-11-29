@@ -1,3 +1,4 @@
+-- Award verified result points to each active team member and keep leaderboard users distinct.
 create or replace function public.admin_record_match_result(p_registration_id uuid,p_placement smallint,p_kills smallint,p_points integer,p_prize_paise bigint)
 returns uuid language plpgsql security definer set search_path='' as $$
 declare v_r public.registrations%rowtype; v_t public.tournaments%rowtype; v_result uuid;
