@@ -64,6 +64,8 @@ Testing is intentionally deferred until development is complete.
 - [ ] Anonymous and cross-user RLS denial across all private tables
 - [ ] No direct client writes to registrations, results, points, wallet, payments, room credentials, audit or admin allow-list
 - [ ] RPC execute privileges and auth checks
+- [ ] Admin audit view returns only latest 100 and only for allow-listed admin
+- [ ] Audit RPC denied to anon and non-admin; no direct table access
 - [ ] Admin bootstrap only via owner SQL
 - [ ] Invite hash secrecy, rotation and entropy
 - [ ] SQL injection, XSS, input length, concurrency and abuse tests
