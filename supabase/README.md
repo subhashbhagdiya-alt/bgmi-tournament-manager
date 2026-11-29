@@ -19,7 +19,7 @@ Project: `ztveuftgtgmaallxnabo` (Mumbai region). Applied migrations:
 - `20261129152158_team_roster_management`
 - `20261129152257_in_app_notifications`
 - `20261129152504_registration_and_room_notifications`
-- `20261129152600_player_results_view`
+- `20261129152615_player_results_view`
 
 The original SQL files for the first six applied migrations are absent from this repository. Do not recreate or replay guessed historical migrations. Review live catalog state before structural changes and keep all new incremental migrations versioned.
 
