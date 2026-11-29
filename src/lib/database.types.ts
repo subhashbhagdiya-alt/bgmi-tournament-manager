@@ -1,0 +1,661 @@
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
+
+export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "17.1"
+  }
+  public: {
+    Tables: {
+      audit_logs: {
+        Row: {
+          action: string
+          actor_user_id: string | null
+          created_at: string
+          details: Json
+          entity_id: string | null
+          entity_type: string
+          id: number
+          request_id: string | null
+        }
+        Insert: {
+          action: string
+          actor_user_id?: string | null
+          created_at?: string
+          details?: Json
+          entity_id?: string | null
+          entity_type: string
+          id?: never
+          request_id?: string | null
+        }
+        Update: {
+          action?: string
+          actor_user_id?: string | null
+          created_at?: string
+          details?: Json
+          entity_id?: string | null
+          entity_type?: string
+          id?: never
+          request_id?: string | null
+        }
+        Relationships: []
+      }
+      match_results: {
+        Row: {
+          created_at: string
+          id: string
+          kills: number
+          placement: number | null
+          points: number
+          prize_paise: number
+          registration_id: string
+          tournament_id: string
+          verified_at: string | null
+          verified_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          kills?: number
+          placement?: number | null
+          points?: number
+          prize_paise?: number
+          registration_id: string
+          tournament_id: string
+          verified_at?: string | null
+          verified_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kills?: number
+          placement?: number | null
+          points?: number
+          prize_paise?: number
+          registration_id?: string
+          tournament_id?: string
+          verified_at?: string | null
+          verified_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "match_results_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: false
+            referencedRelation: "registrations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "match_results_tournament_id_fkey"
+            columns: ["tournament_id"]
+            isOneToOne: false
+            referencedRelation: "tournaments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payment_transactions: {
+        Row: {
+          amount_paise: number
+          created_at: string
+          id: string
+          idempotency_key: string
+          provider: string
+          provider_order_id: string | null
+          provider_payment_id: string | null
+          registration_id: string | null
+          status: Database["public"]["Enums"]["payment_status"]
+          user_id: string
+          verified_at: string | null
+        }
+        Insert: {
+          amount_paise: number
+          created_at?: string
+          id?: string
+          idempotency_key: string
+          provider: string
+          provider_order_id?: string | null
+          provider_payment_id?: string | null
+          registration_id?: string | null
+          status?: Database["public"]["Enums"]["payment_status"]
+          user_id: string
+          verified_at?: string | null
+        }
+        Update: {
+          amount_paise?: number
+          created_at?: string
+          id?: string
+          idempotency_key?: string
+          provider?: string
+          provider_order_id?: string | null
+          provider_payment_id?: string | null
+          registration_id?: string | null
+          status?: Database["public"]["Enums"]["payment_status"]
+          user_id?: string
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_transactions_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: false
+            referencedRelation: "registrations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      player_game_profiles: {
+        Row: {
+          game: string
+          gaming_name: string
+          gaming_uid: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          game?: string
+          gaming_name: string
+          gaming_uid: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          game?: string
+          gaming_name?: string
+          gaming_uid?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      points_ledger: {
+        Row: {
+          created_at: string
+          id: string
+          points: number
+          reason: string
+          reference: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          points: number
+          reason: string
+          reference: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          points?: number
+          reason?: string
+          reference?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          bgmi_id: string | null
+          created_at: string
+          display_name: string
+          role: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          bgmi_id?: string | null
+          created_at?: string
+          display_name?: string
+          role?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          bgmi_id?: string | null
+          created_at?: string
+          display_name?: string
+          role?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      registrations: {
+        Row: {
+          captain_user_id: string
+          created_at: string
+          entry_fee_paise: number
+          id: string
+          status: Database["public"]["Enums"]["registration_status"]
+          team_id: string | null
+          tournament_id: string
+        }
+        Insert: {
+          captain_user_id: string
+          created_at?: string
+          entry_fee_paise: number
+          id?: string
+          status?: Database["public"]["Enums"]["registration_status"]
+          team_id?: string | null
+          tournament_id: string
+        }
+        Update: {
+          captain_user_id?: string
+          created_at?: string
+          entry_fee_paise?: number
+          id?: string
+          status?: Database["public"]["Enums"]["registration_status"]
+          team_id?: string | null
+          tournament_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "registrations_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "registrations_tournament_id_fkey"
+            columns: ["tournament_id"]
+            isOneToOne: false
+            referencedRelation: "tournaments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_members: {
+        Row: {
+          created_at: string
+          joined_at: string | null
+          status: Database["public"]["Enums"]["team_member_status"]
+          team_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          joined_at?: string | null
+          status?: Database["public"]["Enums"]["team_member_status"]
+          team_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          joined_at?: string | null
+          status?: Database["public"]["Enums"]["team_member_status"]
+          team_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_members_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      teams: {
+        Row: {
+          created_at: string
+          id: string
+          invite_code_hash: string | null
+          mode: Database["public"]["Enums"]["tournament_mode"]
+          name: string
+          owner_user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          invite_code_hash?: string | null
+          mode: Database["public"]["Enums"]["tournament_mode"]
+          name: string
+          owner_user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          invite_code_hash?: string | null
+          mode?: Database["public"]["Enums"]["tournament_mode"]
+          name?: string
+          owner_user_id?: string
+        }
+        Relationships: []
+      }
+      tournament_room_credentials: {
+        Row: {
+          reveal_at: string
+          room_id: string
+          room_password: string
+          tournament_id: string
+          updated_at: string
+        }
+        Insert: {
+          reveal_at: string
+          room_id: string
+          room_password: string
+          tournament_id: string
+          updated_at?: string
+        }
+        Update: {
+          reveal_at?: string
+          room_id?: string
+          room_password?: string
+          tournament_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tournament_room_credentials_tournament_id_fkey"
+            columns: ["tournament_id"]
+            isOneToOne: true
+            referencedRelation: "tournaments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tournaments: {
+        Row: {
+          created_at: string
+          entry_fee_paise: number
+          id: string
+          map: Database["public"]["Enums"]["tournament_map"]
+          max_teams: number
+          min_teams: number
+          mode: Database["public"]["Enums"]["tournament_mode"]
+          prize_structure: Json
+          registration_closes_at: string | null
+          rules: Json
+          starts_at: string | null
+          status: Database["public"]["Enums"]["tournament_status"]
+          team_size: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          entry_fee_paise: number
+          id?: string
+          map: Database["public"]["Enums"]["tournament_map"]
+          max_teams: number
+          min_teams: number
+          mode: Database["public"]["Enums"]["tournament_mode"]
+          prize_structure?: Json
+          registration_closes_at?: string | null
+          rules?: Json
+          starts_at?: string | null
+          status?: Database["public"]["Enums"]["tournament_status"]
+          team_size: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          entry_fee_paise?: number
+          id?: string
+          map?: Database["public"]["Enums"]["tournament_map"]
+          max_teams?: number
+          min_teams?: number
+          mode?: Database["public"]["Enums"]["tournament_mode"]
+          prize_structure?: Json
+          registration_closes_at?: string | null
+          rules?: Json
+          starts_at?: string | null
+          status?: Database["public"]["Enums"]["tournament_status"]
+          team_size?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      wallet_ledger: {
+        Row: {
+          amount_paise: number
+          created_at: string
+          entry_type: string
+          id: string
+          metadata: Json
+          reference: string
+          transaction_id: string | null
+          user_id: string
+        }
+        Insert: {
+          amount_paise: number
+          created_at?: string
+          entry_type: string
+          id?: string
+          metadata?: Json
+          reference: string
+          transaction_id?: string | null
+          user_id: string
+        }
+        Update: {
+          amount_paise?: number
+          created_at?: string
+          entry_type?: string
+          id?: string
+          metadata?: Json
+          reference?: string
+          transaction_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "wallet_ledger_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "payment_transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      get_my_tournament_room: {
+        Args: { p_tournament_id: string }
+        Returns: {
+          reveal_at: string
+          room_id: string
+          room_password: string
+        }[]
+      }
+    }
+    Enums: {
+      payment_status:
+        | "created"
+        | "pending"
+        | "verified"
+        | "failed"
+        | "refunded"
+        | "partially_refunded"
+      registration_status:
+        | "pending"
+        | "confirmed"
+        | "waitlisted"
+        | "cancelled"
+        | "refunded"
+      team_member_status: "invited" | "accepted" | "declined" | "removed"
+      tournament_map: "livik" | "erangel" | "miramar" | "tdm"
+      tournament_mode: "solo" | "duo" | "squad" | "tdm"
+      tournament_status:
+        | "draft"
+        | "open"
+        | "full"
+        | "locked"
+        | "live"
+        | "completed"
+        | "cancelled"
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
+      }
+      ? R
+      : never
+    : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
+    : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
+    : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never
+
+export const Constants = {
+  public: {
+    Enums: {
+      payment_status: [
+        "created",
+        "pending",
+        "verified",
+        "failed",
+        "refunded",
+        "partially_refunded",
+      ],
+      registration_status: [
+        "pending",
+        "confirmed",
+        "waitlisted",
+        "cancelled",
+        "refunded",
+      ],
+      team_member_status: ["invited", "accepted", "declined", "removed"],
+      tournament_map: ["livik", "erangel", "miramar", "tdm"],
+      tournament_mode: ["solo", "duo", "squad", "tdm"],
+      tournament_status: [
+        "draft",
+        "open",
+        "full",
+        "locked",
+        "live",
+        "completed",
+        "cancelled",
+      ],
+    },
+  },
+} as const
