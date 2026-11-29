@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { isSupabaseConfigured, supabase } from './lib/supabase.js';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 
@@ -40,16 +41,23 @@ const tournaments = [
  {name:'TDM Night 01',mode:'TDM',map:'TDM',fee:'₹10/player',prize:'₹60',slots:'6/8',date:'Today · 9:00 PM',status:'Open'}
 ];
 function App(){
- const [tab,setTab]=useState('Overview'); const [filter,setFilter]=useState('All'); const [admin,setAdmin]=useState(false);
- const tabs=['Overview','Tournaments','Prize Pool','Leaderboard','My Teams'];
+ const [tab,setTab]=useState('Overview'); const [filter,setFilter]=useState('All');
+ const [session,setSession]=useState(null); const [authLoading,setAuthLoading]=useState(true); const [authOpen,setAuthOpen]=useState(false);
+ useEffect(()=>{
+  if(!supabase){setAuthLoading(false);return;}
+  let alive=true;
+  supabase.auth.getSession().then(({data})=>{if(alive){setSession(data.session);setAuthLoading(false);}});
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,nextSession)=>setSession(nextSession));
+  return ()=>{alive=false;subscription.unsubscribe();};
+ },[]);
+ const tabs=['Overview','Tournaments','Prize Pool','Leaderboard','My Teams','My Profile'];
  const visible=tournaments.filter(t=>filter==='All'||t.mode===filter);
  return <div className="app">
   <aside className="sidebar"><div className="brand"><span className="logo">B</span><div><b>BGMI ARENA</b><small>TOURNAMENT HUB</small></div></div>
    <div className="nav-label">MENU</div>{tabs.map(x=><button className={'nav '+(tab===x?'active':'')} onClick={()=>setTab(x)} key={x}><span>{({'Overview':'⌂','Tournaments':'🏆','Prize Pool':'💰','Leaderboard':'📊','My Teams':'👥'})[x]}</span>{x}</button>)}
-   <div className="sidebar-bottom"><div className="profile"><div className="avatar">S</div><div><b>Player One</b><small>Level 08 · 320 XP</small></div><span>⌄</span></div><button className="admin-toggle" onClick={()=>setAdmin(!admin)}>{admin?'👤 Player View':'⚙️ Admin Preview'}</button></div>
+   <div className="sidebar-bottom"><div className="profile"><div className="avatar">{session?.user?.email?.[0]?.toUpperCase()||'?'}</div><div><b>{session?.user?.email||'Guest player'}</b><small>{session?'Authenticated account':'Sign in to save your profile'}</small></div></div><button className="admin-toggle" onClick={()=>setAuthOpen(true)}>{session?'🔐 Account settings':'🔑 Sign in / Sign up'}</button></div>
   </aside>
-  <main><header><div className="mobile-brand">⚡ BGMI ARENA</div><div className="crumb">Arena / <strong>{admin?'Admin Preview':tab}</strong></div><div className="head-actions"><button className="iconbtn">🔔</button><button className="wallet">💳 ₹250 <span>+</span></button></div></header>
-  {admin&&<div className="admin-banner">ADMIN PREVIEW MODE <span>Demo UI · Backend not connected</span></div>}
+  <main><header><div className="mobile-brand">⚡ BGMI ARENA</div><div className="crumb">Arena / <strong>{tab}</strong></div><div className="head-actions"><button className="iconbtn" onClick={()=>setAuthOpen(true)}>{session?'👤':'🔑'}</button>{session?<button className="wallet" onClick={()=>supabase.auth.signOut()}>Sign out</button>:<button className="wallet" onClick={()=>setAuthOpen(true)}>Sign in</button>}</div></header>
   {tab==='Overview'&&<><section className="hero"><div className="hero-content"><span className="eyebrow">SEASON 01 · OPEN REGISTRATION</span><h1>PLAY. <em>COMPETE.</em><br/>CLAIM YOUR WIN.</h1><p>Join tournaments, build your team and climb the arena leaderboard.</p><button className="primary" onClick={()=>setTab('Tournaments')}>Explore Tournaments <span>→</span></button></div><div className="hero-art"><div className="ring"></div><div className="fighter">🎮</div><div className="hero-chip">🏆 <b>₹10,000+</b><small>PRIZE POOL</small></div></div></section>
    <section className="stats"><Stat label="Active Tournaments" value="04" icon="🏆"/><Stat label="Players Registered" value="128" icon="👥"/><Stat label="Prize Distributed" value="₹4,250" icon="💸"/><Stat label="Your Arena Points" value="320" icon="⚡"/></section>
    <div className="section-head"><div><h2>Upcoming Matches</h2><p>Find your next competition</p></div><button className="textbtn" onClick={()=>setTab('Tournaments')}>View all →</button></div><TournamentList list={tournaments.slice(0,3)}/>
@@ -58,9 +66,33 @@ function App(){
   {tab==='Tournaments'&&<><div className="page-title"><h1>Tournaments</h1><p>Find a match, register and get ready to drop.</p></div><div className="filters">{['All','Solo','Duo','Squad','TDM'].map(f=><button className={filter===f?'selected':''} onClick={()=>setFilter(f)} key={f}>{f}</button>)}</div><TournamentList list={visible}/></>}
   {tab==='Prize Pool'&&<><div className="page-title"><h1>Prize Charts</h1><p>Map-wise minimum players, entry collection and rewards. Duo/Squad prizes show team total and per-player split.</p></div>{mapPlans.map(map=><section className="map-prize-section" key={map.map}><div className="section-head"><div><h2>{map.map}</h2><p>{map.map==='Livik'?'Livik entry: ₹20 / ₹40 per player':'Entry: ₹10 / ₹20 per player'} · {map.map==='Livik'?'Smaller-map lobby':'Standard lobby'}</p></div></div><div className="prize-grid">{prizePlans.filter(plan=>plan.map===map.map).map(plan=><div className="prize-card" key={plan.map+plan.mode}><div className="prize-head"><span>{plan.mode==='Solo'?'👤':plan.mode==='Duo'?'👥':'🛡️'}</span><h2>{plan.mode}</h2></div><p>{plan.mode==='Solo'?plan.participants+' players minimum':plan.teams+' teams · '+plan.participants+' players minimum'}</p>{plan.rows.map(row=><div className="prize-option" key={row.entry}><div className="fee">Entry ₹{row.entry} / player</div><div className="collection-line"><span>Collection</span><b>₹{row.collection}</b></div><table><thead><tr><th>Place</th><th>Team total</th><th>{plan.mode==='Solo'?'Player gets':'Per person'}</th></tr></thead><tbody>{row.rewards.map((reward,i)=><tr key={i}><td>{['🥇 1st','🥈 2nd','🥉 3rd','4th'][i]}</td><td>{plan.mode==='Solo'?'—':'₹'+reward}</td><td>₹{plan.mode==='Solo'?reward:reward/(plan.mode==='Duo'?2:4)}</td></tr>)}</tbody></table><div className="collection-line reward-line"><span>Total reward</span><b>₹{row.totalReward}</b></div><div className="collection-line remaining-line"><span>Remaining after rewards</span><b>₹{row.remaining}</b></div></div>)}</div>)}</div></section>)}<div className="notice">⚠️ Remaining amount is before payment charges, taxes, refunds and operating costs. TDM pricing and rewards will be finalized separately. Verify applicable laws and platform/payment-provider rules before any paid tournament launch.</div></>}
   {tab==='Leaderboard'&&<><div className="page-title"><h1>Leaderboard</h1><p>Season 01 · Top players</p></div><div className="leaderboard">{['AceHunter','SubhashOP','ClutchKing','MVPxRider','ZoneMaster'].map((n,i)=><div className="leader" key={n}><b className="rank">{i+1}</b><div className="avatar">{n[0]}</div><strong>{n}</strong><span className="points">{[920,850,720,660,540][i]} pts</span></div>)}</div></>}
-  {tab==='My Teams'&&<><div className="page-title"><h1>My Teams</h1><p>Manage your team lineup and tournament entries.</p></div><div className="empty"><div>👥</div><h3>No teams joined yet</h3><p>Join a Duo or Squad tournament and create your team.</p><button className="primary" onClick={()=>setTab('Tournaments')}>Find tournaments</button></div></>}
+  {tab==='My Teams'&&<><div className="page-title"><h1>My Teams</h1><p>Manage your team lineup and tournament entries.</p></div><div className="empty"><div>👥</div><h3>No teams joined yet</h3><p>Team creation and tournament registration are not connected yet.</p><button className="primary" onClick={()=>setTab('Tournaments')}>Browse tournaments</button></div></>}
+  {tab==='My Profile'&&<><div className="page-title"><h1>Player Profile</h1><p>Save your BGMI Gaming UID and in-game name to your private account profile.</p></div>{session?<GamingProfile session={session}/>:<div className="empty"><div>🔐</div><h3>Sign in required</h3><p>Sign in before saving your BGMI player details.</p><button className="primary" onClick={()=>setAuthOpen(true)}>Sign in / Sign up</button></div>}</>}
   <footer>BGMI ARENA <span>Community tournament prototype · Play fair, compete responsibly.</span></footer>
- </main></div>
+ </main>{authOpen&&<AuthModal onClose={()=>setAuthOpen(false)} onSuccess={()=>setAuthOpen(false)}/>}</div>
+}
+function AuthModal({onClose,onSuccess}){
+ const [mode,setMode]=useState('signin'); const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [busy,setBusy]=useState(false); const [message,setMessage]=useState(''); const [error,setError]=useState('');
+ async function submit(e){
+  e.preventDefault();setBusy(true);setError('');setMessage('');
+  try{
+   if(!isSupabaseConfigured||!supabase)throw new Error('Authentication is not configured. Check deployment environment variables.');
+   const result=mode==='signin'
+    ? await supabase.auth.signInWithPassword({email:email.trim(),password})
+    : await supabase.auth.signUp({email:email.trim(),password});
+   if(result.error)throw result.error;
+   if(mode==='signup'&&!result.data.session){setMessage('Account created. Please verify your email, then sign in.');return;}
+   onSuccess();
+  }catch(err){setError(err.message||'Authentication failed. Please try again.');}
+  finally{setBusy(false);}
+ }
+ return <div className="auth-backdrop" role="presentation"><section className="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title"><button className="auth-close" onClick={onClose} aria-label="Close">×</button><span className="eyebrow">BGMI ARENA ACCOUNT</span><h2 id="auth-title">{mode==='signin'?'Welcome back':'Create your account'}</h2><p>Use your email to securely access your player profile.</p>{!isSupabaseConfigured&&<div className="auth-error">Backend configuration is missing. Sign-in is unavailable until deployment environment variables are set.</div>}<form onSubmit={submit}><label>Email<input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" required maxLength="254"/></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==='signin'?'current-password':'new-password'} required minLength="8" maxLength="128"/></label><button className="primary auth-submit" disabled={busy||!isSupabaseConfigured}>{busy?'Please wait…':mode==='signin'?'Sign in':'Create account'}</button></form>{error&&<div className="auth-error">{error}</div>}{message&&<div className="auth-message">{message}</div>}<button className="auth-switch" onClick={()=>{setMode(mode==='signin'?'signup':'signin');setError('');setMessage('');}}>{mode==='signin'?'New player? Create an account':'Already registered? Sign in'}</button></section></div>;
+}
+function GamingProfile({session}){
+ const [gamingUid,setGamingUid]=useState(''); const [gamingName,setGamingName]=useState(''); const [loading,setLoading]=useState(true); const [busy,setBusy]=useState(false); const [message,setMessage]=useState(''); const [error,setError]=useState('');
+ useEffect(()=>{let alive=true;(async()=>{if(!supabase){setLoading(false);return;}const {data,error}=await supabase.from('player_game_profiles').select('gaming_uid,gaming_name').eq('user_id',session.user.id).maybeSingle();if(!alive)return;if(error)setError('Could not load your player profile. Please retry.');else if(data){setGamingUid(data.gaming_uid||'');setGamingName(data.gaming_name||'');}setLoading(false);})();return()=>{alive=false;};},[session.user.id]);
+ async function save(e){e.preventDefault();setError('');setMessage('');if(!/^\\d{5,20}$/.test(gamingUid.trim())){setError('Gaming UID must contain 5–20 digits.');return;}if(gamingName.trim().length<2||gamingName.trim().length>40){setError('Gaming Name must contain 2–40 characters.');return;}setBusy(true);try{const {error}=await supabase.from('player_game_profiles').upsert({user_id:session.user.id,game:'BGMI',gaming_uid:gamingUid.trim(),gaming_name:gamingName.trim(),updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;setMessage('BGMI profile saved securely.');}catch(err){setError(err.message||'Unable to save profile.');}finally{setBusy(false);}}
+ return <section className="profile-form-card"><div className="account-email">Signed in as <strong>{session.user.email}</strong></div>{loading?<p>Loading your profile…</p>:<form onSubmit={save}><label>BGMI Gaming UID<input inputMode="numeric" value={gamingUid} onChange={e=>setGamingUid(e.target.value.replace(/\\D/g,''))} placeholder="Enter 5–20 digit UID" minLength="5" maxLength="20" required/></label><label>BGMI Gaming Name<input value={gamingName} onChange={e=>setGamingName(e.target.value)} placeholder="Your in-game name" minLength="2" maxLength="40" required/></label><button className="primary" disabled={busy}>{busy?'Saving…':'Save player profile'}</button></form>}{error&&<div className="auth-error">{error}</div>}{message&&<div className="auth-message">{message}</div>}<p className="privacy-note">Your details are stored against your signed-in user ID. Database Row Level Security restricts access to your own player profile.</p></section>;
 }
 function Stat({label,value,icon}){return <div className="stat"><span>{icon}</span><div><small>{label}</small><strong>{value}</strong></div></div>}
 function TournamentList({list}){return <div className="tournaments">{list.map((t)=><div className="tournament" key={t.name}><div className="t-icon">{t.mode==='Solo'?'🎯':t.mode==='Duo'?'👥':t.mode==='Squad'?'🛡️':'⚔️'}</div><div className="t-main"><b>{t.name}</b><small>{t.map} · {t.date}</small></div><div className="t-info"><small>ENTRY</small><b>{t.fee}</b></div><div className="t-info"><small>PRIZE</small><b>{t.prize}</b></div><div className="t-info slots"><small>SLOTS</small><b>{t.slots}</b></div><span className={'status '+t.status.toLowerCase()}>{t.status}</span><button className="join" onClick={()=>alert('Demo only: registration and payment are not connected yet.')}>Join <span>→</span></button></div>)}</div>}
