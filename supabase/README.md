@@ -41,6 +41,7 @@ Project: `ztveuftgtgmaallxnabo` (Mumbai region). Applied migrations:
 - `20261129154953_free_entry_coupon_reference_and_registration_rpc_cleanup`
 - `20261129155242_admin_audit_log_view_rpc`
 - `20261129155442_revoke_direct_trigger_function_execution`
+- `20261129155531_player_points_history_rpc`
 
 The original SQL files for the first six applied migrations are absent from this repository. Do not recreate or replay guessed historical migrations. Review live catalog state before structural changes and keep all new incremental migrations versioned.
 
@@ -117,3 +118,5 @@ Points redemption thresholds: Solo 100, Duo 200, Squad 400. A coupon is user-bou
 Admin audit viewer RPC `admin_list_audit_logs` exposes the latest 100 audit events only to app-admin accounts, read-only, for review.
 
 Migration `20261129155442_revoke_direct_trigger_function_execution` revokes direct API execution of trigger-only notification/capacity functions. Triggers continue to invoke them automatically.
+
+Player points history RPC `get_my_points_history` returns only the caller's latest 50 ledger entries.
