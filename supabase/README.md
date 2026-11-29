@@ -21,6 +21,25 @@ Project: `ztveuftgtgmaallxnabo` (Mumbai region). Applied migrations:
 - `20261129152504_registration_and_room_notifications`
 - `20261129152615_player_results_view`
 - `20261129152723_public_tournament_capacity_counts`
+- `20261129152824_support_ticket_system`
+- `20261129152955_team_member_registration_visibility`
+- `20261129153149_admin_draft_tournament_edit`
+- `20261129153330_tdm_result_rules_enforcement`
+- `20261129153505_restrict_admin_status_transitions`
+- `20261129153629_revoke_excess_notification_ticket_grants`
+- `20261129153748_admin_registration_roster_view`
+- `20261129153847_transfer_captain_registration_ownership`
+- `20261129153935_room_and_open_status_guards`
+- `20261129154036_team_join_notifications`
+- `20261129154119_gaming_profile_integrity_constraints`
+- `20261129154213_admin_result_correction_workflow`
+- `20261129154228_repeated_result_correction_ledger_fix`
+- `20261129154547_support_ticket_rate_limit`
+- `20261129154556_support_ticket_insert_argument_fix`
+- `20261129154704_tdm_tournament_minimum_two_teams`
+- `20261129154903_points_free_entry_coupons_and_registration`
+- `20261129154953_free_entry_coupon_reference_and_registration_rpc_cleanup`
+- `20261129155242_admin_audit_log_view_rpc`
 
 The original SQL files for the first six applied migrations are absent from this repository. Do not recreate or replay guessed historical migrations. Review live catalog state before structural changes and keep all new incremental migrations versioned.
 
