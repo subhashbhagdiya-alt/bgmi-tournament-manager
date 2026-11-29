@@ -32,3 +32,5 @@
 
 .admin-roster{margin:16px 0}.roster-admin-card{background:#171b21;border:1px solid #303842;border-radius:8px;padding:12px;margin-bottom:8px}.roster-admin-card>small{color:#919aa5;font-size:10px}.roster-admin-members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.roster-admin-members>div{display:grid;gap:4px;background:#20262e;border-radius:6px;padding:9px}.roster-admin-members b{font-size:12px;color:#e5e9ee}.roster-admin-members span{font-size:10px;color:#a5afba;overflow-wrap:anywhere}
 @media(max-width:600px){.roster-admin-members{grid-template-columns:1fr}}
+
+.correction-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.correction-form label{display:grid;gap:5px}
