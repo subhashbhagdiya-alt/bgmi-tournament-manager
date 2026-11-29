@@ -40,6 +40,7 @@ Project: `ztveuftgtgmaallxnabo` (Mumbai region). Applied migrations:
 - `20261129154903_points_free_entry_coupons_and_registration`
 - `20261129154953_free_entry_coupon_reference_and_registration_rpc_cleanup`
 - `20261129155242_admin_audit_log_view_rpc`
+- `20261129155442_revoke_direct_trigger_function_execution`
 
 The original SQL files for the first six applied migrations are absent from this repository. Do not recreate or replay guessed historical migrations. Review live catalog state before structural changes and keep all new incremental migrations versioned.
 
@@ -114,3 +115,5 @@ Migrations `20261129154903_points_free_entry_coupons_and_registration` and `2026
 Points redemption thresholds: Solo 100, Duo 200, Squad 400. A coupon is user-bound, mode-bound, expires after 90 days, can only be used once, and grants a confirmed zero-fee registration on a matching event. TDM is excluded. Points are deducted in an append-only ledger and redemption is audited. Cancellation does not automatically refund points/coupon. These workflows are implemented but remain untested.
 
 Admin audit viewer RPC `admin_list_audit_logs` exposes the latest 100 audit events only to app-admin accounts, read-only, for review.
+
+Migration `20261129155442_revoke_direct_trigger_function_execution` revokes direct API execution of trigger-only notification/capacity functions. Triggers continue to invoke them automatically.
