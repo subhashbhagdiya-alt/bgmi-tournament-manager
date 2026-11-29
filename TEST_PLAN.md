@@ -4,6 +4,7 @@ Testing is intentionally deferred until development is complete.
 
 ## Accounts and profiles
 - [ ] Sign up, email verification, sign in, sign out, expired session
+- [ ] Password reset email send, expiry, redirect allow-list and recovery flow
 - [ ] Profile save and reload
 - [ ] UID format/length and IGN length validation
 - [ ] Duplicate BGMI UID blocked across accounts
