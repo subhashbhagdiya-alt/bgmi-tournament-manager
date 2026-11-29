@@ -25,3 +25,25 @@ The connected Supabase project is `ztveuftgtgmaallxnabo` (Mumbai region). Its mi
 - Keep financial writes server-side; clients must not write payment, wallet, points, result, or audit records directly.
 - Do not expose tournament room credentials except through the authorized reveal RPC.
 - Test RLS and function authorization with multiple identities before launch.
+## Admin + tournament registration (2026-11-29)
+
+Migration `20261129162000_admin_tournament_registration_system` adds:
+- `app_admins` allow-list (RLS enabled; direct client access revoked).
+- `is_app_admin()` server-side authorization.
+- Admin-only tournament draft creation/status changes/room credential updates and audit records.
+- Atomic `register_for_tournament` RPC with profile validation, captain/full-roster checks, slot locking, duplicate checks and price taken from the database.
+- `get_my_registrations` and `cancel_my_registration`.
+
+### First admin bootstrap (manual, owner-only)
+There is deliberately no public admin self-claim or email-based client privilege. After the owner creates their account, copy their authenticated UUID from Supabase Auth users and run this one-time SQL in the project's Supabase SQL Editor (owner-level access):
+
+```sql
+insert into public.app_admins(user_id)
+values ('YOUR_AUTH_USER_UUID'::uuid)
+on conflict (user_id) do nothing;
+```
+
+Never expose an admin bootstrap SQL endpoint in the public app. Remove any admin row by deleting that UUID from `public.app_admins` using owner-level access.
+
+### Registration/payment boundary
+Free tournaments are confirmed by the server RPC. Paid tournament entries are saved as `pending`; no payment is accepted or confirmed here. Payment gateway/webhook verification, refunds and financial reconciliation remain unimplemented and must be completed before money is collected.
