@@ -53,6 +53,11 @@ GitHub → Actions → **Build Web App** → Run workflow to build/download the 
 ## Final test plan
 See [TEST_PLAN.md](./TEST_PLAN.md). Tests are intentionally not run until development is complete.
 
+## Implemented points redemption
+- Solo 100 points, Duo 200 points, Squad 400 points redeem for a mode-bound free-entry coupon.
+- Coupons expire in 90 days, are single-use, and are applied only to matching events; TDM excluded.
+- Points are debited through an append-only ledger and registration is confirmed at ₹0 when a coupon is used.
+
 ## Pending before launch
 - Full functional, security, abuse and mobile testing (intentionally deferred until the remaining development is complete)
 - Admin account bootstrap after the owner's account exists
