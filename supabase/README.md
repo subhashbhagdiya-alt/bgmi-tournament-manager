@@ -62,6 +62,6 @@ Payment gateway/webhook verification, refunds, financial reconciliation, payouts
 
 Migration `20261129152504_registration_and_room_notifications` also notifies roster members when registrations change status and when room credentials are scheduled. The notification includes the server-defined reveal time, not the room password.
 
-Migration `20261129152600_player_results_view` allows a player or accepted team member to read their own verified result records through a scoped RPC.
+Migration `20261129152615_player_results_view` allows a player or accepted team member to read their own verified result records through a scoped RPC.
 
 Migration `20261129152723_public_tournament_capacity_counts` exposes aggregate tournament slot counts only, not player identities, for public listing progress.
