@@ -67,3 +67,5 @@ Migration `20261129152615_player_results_view` allows a player or accepted team 
 Migration `20261129152723_public_tournament_capacity_counts` exposes aggregate tournament slot counts only, not player identities, for public listing progress.
 
 Migration `20261129152900_team_member_registration_visibility` shows team registrations to accepted roster members so they can see status and request room credentials. Only captains can cancel team entries.
+
+Migration `20261129153000_admin_draft_tournament_edit` allows administrators to edit tournament details only while the tournament is still in draft status.
