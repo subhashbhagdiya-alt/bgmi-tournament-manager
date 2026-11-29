@@ -90,7 +90,7 @@ Result correction RPC reverses the net points from previous result versions and 
 
 Migrations `20261129154547_support_ticket_rate_limit` and `20261129154556_support_ticket_insert_argument_fix` add per-account ticket submission rate limiting (5/hour) and correct the category argument insertion.
 
-Migration `20261129154704_tdm_tournament_minimum_two_teams` prevents creating TDM events with fewer than two 4-player teams.
+Migrations `20261129154903_points_free_entry_coupons_and_registration` and `20261129154953_free_entry_coupon_reference_and_registration_rpc_cleanup` implement free-entry coupons and secure coupon registration.\n\nMigration `20261129155242_admin_audit_log_view_rpc`\n\nMigration `20261129154704_tdm_tournament_minimum_two_teams` prevents creating TDM events with fewer than two 4-player teams.
 
 Points redemption thresholds: Solo 100, Duo 200, Squad 400. A coupon is user-bound, mode-bound, expires after 90 days, can only be used once, and grants a confirmed zero-fee registration on a matching event. TDM is excluded. Points are deducted in an append-only ledger and redemption is audited. Cancellation does not automatically refund points/coupon. These workflows are implemented but remain untested.
 
