@@ -49,7 +49,7 @@ Never expose this through the public app. Remove an admin with an owner-level de
 Team management RPCs create/join with invite-code hashes, rotate invites, leave teams, remove members and transfer captaincy. Active tournament registration freezes roster edits.
 
 ## Results and points
-Admin result submission requires confirmed registrations and live/completed tournaments. Placement, kills, points and prize amounts are stored as verified records. Point awards go to Solo players or each accepted member of the team. Leaderboard returns gaming names and per-account totals only. Result records cannot be edited through the current UI; corrections need a controlled process.
+Admin result submission requires confirmed registrations and live/completed tournaments. Placement, kills, points and prize amounts are stored as verified records. Point awards go to Solo players or each accepted member of the team. Leaderboard returns gaming names and per-account totals only. Admin result corrections append reversals and re-awards to the points ledger; each correction is audited and notifications are sent.
 
 ## Notifications
 User-scoped notifications are created for registrations, tournament status changes and verified results. Clients may read their own notifications and mark them read via an ownership-checked RPC; direct writes are revoked.
