@@ -468,6 +468,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      create_team: {
+        Args: {
+          p_mode: Database["public"]["Enums"]["tournament_mode"]
+          p_name: string
+        }
+        Returns: Json
+      }
+      get_my_teams: { Args: never; Returns: Json }
       get_my_tournament_room: {
         Args: { p_tournament_id: string }
         Returns: {
@@ -476,6 +484,8 @@ export type Database = {
           room_password: string
         }[]
       }
+      join_team_by_code: { Args: { p_invite_code: string }; Returns: Json }
+      rotate_team_invite: { Args: { p_team_id: string }; Returns: Json }
     }
     Enums: {
       payment_status:
