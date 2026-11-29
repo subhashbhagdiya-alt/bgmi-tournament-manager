@@ -54,7 +54,7 @@ GitHub → Actions → **Build Web App** → Run workflow to build/download the 
 - Admin account bootstrap after the owner's account exists
 - Points redemption thresholds and free-entry policy finalization
 - Payment gateway/webhook verification, refunds, payout and financial reconciliation
-- Result correction workflow, anti-cheat/fraud handling, complaints escalation and legal/game-publisher review
+- Anti-cheat/fraud handling, complaints escalation and legal/game-publisher review
 - Final website deployment and release-signed Android build
 
 Paid tournaments are not enabled for real-money collection.
