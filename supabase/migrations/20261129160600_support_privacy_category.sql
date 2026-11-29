@@ -1,0 +1,2 @@
+alter table public.support_tickets drop constraint support_tickets_category_check;
+alter table public.support_tickets add constraint support_tickets_category_check check (category = any(array['registration','payment','result','team','technical','privacy','other']::text[]));
