@@ -1,0 +1,104 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { initialState, reducer } from '../src/lib/reducer.js';
+import {
+  validateRegistration, displayStatus, filledSlots, entryCost, formatCountdown, validateTournament, sortedLeaderboard,
+} from '../src/lib/rules.js';
+
+const solo = (s) => s.tournaments.find((t) => t.mode === 'Solo');
+const squad = (s) => s.tournaments.find((t) => t.mode === 'Squad');
+
+test('solo registration deducts fee, adds registration and points', () => {
+  let s = initialState();
+  const t = solo(s);
+  const before = s.wallet.balance;
+  s = reducer(s, { type: 'REGISTER', tournamentId: t.id, teamName: '', players: ['Ace99'] });
+  assert.equal(s.wallet.balance, before - t.fee);
+  assert.equal(s.registrations.length, 1);
+  assert.equal(filledSlots(s, t), t.filledBase + 1);
+  assert.equal(s.leaderboard.find((e) => e.name === 'PlayerOne').points, 10);
+});
+
+test('cannot register twice for the same tournament', () => {
+  let s = initialState();
+  const t = solo(s);
+  s = reducer(s, { type: 'REGISTER', tournamentId: t.id, teamName: '', players: ['Ace99'] });
+  assert.match(validateRegistration(s, t, { players: ['Ace99'] }), /already registered/);
+  const again = reducer(s, { type: 'REGISTER', tournamentId: t.id, teamName: '', players: ['Ace99'] });
+  assert.equal(again.registrations.length, 1);
+});
+
+test('squad needs 4 unique names and a team name; costs fee x 4', () => {
+  const s = initialState();
+  const t = squad(s);
+  assert.equal(entryCost(t), t.fee * 4);
+  assert.match(validateRegistration(s, t, { teamName: 'X', players: ['a1', 'b2', 'c3', 'd4'] }), /Team name/);
+  assert.match(validateRegistration(s, t, { teamName: 'Team', players: ['a1', 'a1', 'c3', 'd4'] }), /unique/);
+  assert.match(validateRegistration(s, t, { teamName: 'Team', players: ['a1', 'b2'] }), /exactly 4/);
+  assert.equal(validateRegistration(s, t, { teamName: 'Team', players: ['a1', 'b2', 'c3', 'd4'] }), null);
+});
+
+test('insufficient balance blocks registration', () => {
+  let s = initialState();
+  s = { ...s, wallet: { ...s.wallet, balance: 5 } };
+  assert.match(validateRegistration(s, solo(s), { players: ['Ace99'] }), /balance/);
+});
+
+test('full tournament shows full and rejects joins', () => {
+  const s = initialState();
+  const t = s.tournaments.find((x) => x.mode === 'TDM'); // 1 of 2 taken
+  let s2 = reducer(s, { type: 'REGISTER', tournamentId: t.id, teamName: 'Reapers', players: ['a1', 'b2', 'c3', 'd4'] });
+  assert.equal(displayStatus(s2, t), 'full');
+  assert.match(validateRegistration(s2, t, { teamName: 'Other', players: ['e5', 'f6', 'g7', 'h8'] }), /closed/);
+});
+
+test('cancel refunds and removes points; blocked once live', () => {
+  let s = initialState();
+  const t = solo(s);
+  s = reducer(s, { type: 'REGISTER', tournamentId: t.id, teamName: '', players: ['Ace99'] });
+  const reg = s.registrations[0];
+  const live = reducer(s, { type: 'UPDATE_TOURNAMENT', id: t.id, patch: { status: 'live' } });
+  assert.equal(reducer(live, { type: 'CANCEL_REGISTRATION', id: reg.id }).registrations.length, 1);
+  const cancelled = reducer(s, { type: 'CANCEL_REGISTRATION', id: reg.id });
+  assert.equal(cancelled.registrations.length, 0);
+  assert.equal(cancelled.wallet.balance, 250);
+  assert.equal(cancelled.leaderboard.find((e) => e.name === 'PlayerOne').points, 0);
+});
+
+test('deleting a tournament refunds registrants', () => {
+  let s = initialState();
+  const t = solo(s);
+  s = reducer(s, { type: 'REGISTER', tournamentId: t.id, teamName: '', players: ['Ace99'] });
+  s = reducer(s, { type: 'DELETE_TOURNAMENT', id: t.id });
+  assert.equal(s.wallet.balance, 250);
+  assert.equal(s.registrations.length, 0);
+});
+
+test('add funds validates amount', () => {
+  const s = initialState();
+  assert.equal(reducer(s, { type: 'ADD_FUNDS', amount: -5 }).wallet.balance, 250);
+  assert.equal(reducer(s, { type: 'ADD_FUNDS', amount: 999999 }).wallet.balance, 250);
+  assert.equal(reducer(s, { type: 'ADD_FUNDS', amount: 100 }).wallet.balance, 350);
+});
+
+test('tournament form validation and creation', () => {
+  const good = { name: 'Night Cup', mode: 'Duo', map: 'Erangel', fee: 10, prizePool: 100, maxSlots: 20, date: '2030-01-01T20:00' };
+  assert.equal(validateTournament(good), null);
+  assert.match(validateTournament({ ...good, name: 'ab' }), /short/);
+  assert.match(validateTournament({ ...good, maxSlots: 0 }), /Slots/);
+  const s = reducer(initialState(), { type: 'ADD_TOURNAMENT', tournament: good });
+  assert.equal(s.tournaments[0].name, 'Night Cup');
+  assert.equal(s.tournaments[0].status, 'open');
+});
+
+test('countdown formatting', () => {
+  assert.equal(formatCountdown(-1), 'Started');
+  assert.equal(formatCountdown(65 * 1000), '1m 05s');
+  assert.equal(formatCountdown(3 * 3600e3 + 5 * 60e3), '3h 5m');
+  assert.equal(formatCountdown(2 * 86400e3 + 3 * 3600e3), '2d 3h');
+});
+
+test('leaderboard sorts by points desc', () => {
+  const out = sortedLeaderboard([{ name: 'b', points: 1 }, { name: 'a', points: 5 }]);
+  assert.deepEqual(out.map((e) => e.name), ['a', 'b']);
+});
