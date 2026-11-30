@@ -20,7 +20,7 @@ Last reviewed: 2026-11-30
 - [x] Baseline response headers committed in `vercel.json`; still need to verify on a deployment.
 - [x] Vercel deployment is paused/ignored; recent production deployments are CANCELED. No successful current production deployment.
 - [x] Vercel SSO/deployment protection is enabled; verify public access via final custom domain before launch.
-- [x] CI build workflow now runs on relevant pushes to main and can be manually triggered. Actual current run result is not confirmed.
+- [x] CI build workflow runs on relevant pushes to main and can be manually triggered. Latest workflow run verified clean `npm ci`, production build and audit.
 - [x] Baseline security response headers added in `vercel.json` (CSP intentionally deferred until verified).
 
 ## Implemented
@@ -57,7 +57,7 @@ Last reviewed: 2026-11-30
 - [x] Added point/coupon terms and privacy disclosure.
 - [x] Added release/owner checklist for admin bootstrap, Auth redirects, Vercel and schema restoration.
 - [x] Paused Vercel deployment/builds to avoid accidental production publishing and Free build usage.
-- [x] CI build on commit `7016e37` succeeded (build only; npm reported 2 vulnerabilities). Latest CI run after adding audit gate is pending.
+- [x] CI build/audit gate passed on the latest workflow code commit; Vite 6.4.6 and npm audit 0 vulnerabilities.
 - [x] Updated CI workflow to run on relevant main-branch changes.
 - [x] Added weekly Dependabot checks.
 - [x] Added baseline Vercel response security headers.
@@ -69,11 +69,11 @@ Last reviewed: 2026-11-30
 - [ ] Owner creates account, verifies email and bootstraps admin using owner-only SQL; account UUID is not yet known.
 - [ ] Restore-ready database baseline: first six historical migration sources were never committed. Export and validate a baseline on a separate disposable project/branch; never reset production.
 - [x] Build passed after JSX fix on commit `7016e37`.
-- [x] Vite 6.4.6 build passed and `npm audit` returned 0 vulnerabilities on commit `606369b`.
-- [x] Latest CI run on `4f7e5c2` verified `npm ci`, Vite build and audit gate (0 vulnerabilities).
+- [x] Vite 6.4.6 build passed and `npm audit` returned 0 vulnerabilities.
+- [x] Latest CI run on `4f7e5c2` verified clean `npm ci`, Vite build and audit gate (0 vulnerabilities).
 - [ ] Run the manual web artifact and Android APK workflows; install/test APK.
 - [ ] Add meaningful automated tests for pure logic and database/RPC authorization; then execute functional test plan.
-- [ ] Security/abuse testing, RLS/RPC negative tests, XSS/SQL injection review and dependency audit.
+- [ ] Security/abuse testing, RLS/RPC negative tests and XSS/SQL injection review. Dependency audit is currently clean.
 - [x] FK-index and auth/RLS optimization advisor items resolved by the additive migration; retain unused indexes pending real workload.
 - [ ] Build web artifact and Android debug APK; install and test on device.
 - [ ] Final Vercel deployment, custom domain and public-access/protection verification.
