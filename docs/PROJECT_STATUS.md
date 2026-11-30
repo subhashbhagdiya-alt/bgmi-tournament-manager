@@ -48,7 +48,8 @@ Last reviewed: 2026-11-30
 - [x] `package-lock.json` committed; CI, web and Android workflows use reproducible `npm ci` installs.
 - [x] Vite upgraded from vulnerable 5.4.21 to 6.4.6; latest verified `npm audit` found 0 vulnerabilities. Dependabot weekly update checks configured.
 - [x] CI run on commit `4f7e5c2` passed clean `npm ci`, production build and `npm audit` (0 vulnerabilities).
-- [ ] Automated tests are not implemented; functional and authorization tests remain pending.
+- [x] First automated test suite added: 6 Node unit tests covering map/minimum rules, team sizes, prize collections, team-total/player splits and no-negative-balance conditions.
+- [ ] Functional integration and authorization tests remain pending.
 
 
 ## Development changes in this pass
@@ -58,6 +59,7 @@ Last reviewed: 2026-11-30
 - [x] Added release/owner checklist for admin bootstrap, Auth redirects, Vercel and schema restoration.
 - [x] Paused Vercel deployment/builds to avoid accidental production publishing and Free build usage.
 - [x] CI build/audit gate passed on the latest workflow code commit; Vite 6.4.6 and npm audit 0 vulnerabilities.
+- [x] CI now runs `npm test` before build; latest run passed 6/6 unit tests, build and audit.
 - [x] Updated CI workflow to run on relevant main-branch changes.
 - [x] Added weekly Dependabot checks.
 - [x] Added baseline Vercel response security headers.
@@ -72,7 +74,8 @@ Last reviewed: 2026-11-30
 - [x] Vite 6.4.6 build passed and `npm audit` returned 0 vulnerabilities.
 - [x] Latest CI run on `a13368b` verified clean `npm ci`, Vite build and audit gate (0 vulnerabilities).
 - [ ] Run the manual web artifact and Android APK workflows; install/test APK.
-- [ ] Add meaningful automated tests for pure logic and database/RPC authorization; then execute functional test plan.
+- [x] Added pure prize-plan unit tests (6 tests).
+- [ ] Expand unit tests to registration eligibility, points/coupon calculations, TDM results and input validation; add DB/RPC authorization tests and execute functional test plan.
 - [ ] Security/abuse testing, RLS/RPC negative tests and XSS/SQL injection review. Dependency audit is currently clean.
 - [x] FK-index and auth/RLS optimization advisor items resolved by the additive migration; retain unused indexes pending real workload.
 - [ ] Build web artifact and Android debug APK; install and test on device.
