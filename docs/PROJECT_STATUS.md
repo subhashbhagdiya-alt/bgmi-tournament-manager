@@ -49,7 +49,7 @@ Last reviewed: 2026-11-30
 - [x] Vite upgraded from vulnerable 5.4.21 to 6.4.6; latest verified `npm audit` found 0 vulnerabilities. Dependabot weekly update checks configured.
 - [x] CI run on commit `4f7e5c2` passed clean `npm ci`, production build and `npm audit` (0 vulnerabilities).
 - [ ] Automated tests are not implemented; functional and authorization tests remain pending.
-- [ ] No automated unit/integration test suite exists yet.
+
 
 ## Development changes in this pass
 - [x] Completed password recovery callback and password update form.
