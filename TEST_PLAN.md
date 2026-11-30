@@ -80,7 +80,7 @@ Automated tests are started. Latest CI on `f4d1617` passed 6/6 prize-plan unit t
 - [ ] Responsive Android/iOS/mobile/tablet/desktop UI
 - [ ] Install PWA; offline shell; reconnect behavior
 - [ ] Web build workflow artifact
-- [ ] Android APK build and install; login/navigation and app icon
+- [ ] Android APK workflow test/build; install and test login/navigation and app icon
 - [ ] Room details on native app
 - [ ] Accessibility, loading/error states and browser compatibility
 
@@ -100,7 +100,7 @@ Automated tests are started. Latest CI on `f4d1617` passed 6/6 prize-plan unit t
 - [x] `package-lock.json` committed; CI, web-artifact and Android workflows use `npm ci`.
 - [x] Build succeeds with Node 22 from a clean reproducible install.
 - [ ] Run web artifact workflow and verify generated files.
-- [ ] Web artifact workflow builds and contains required dist files.
+- [ ] Web artifact workflow tests and builds, and artifact contains required dist files.
 - [ ] Dependabot future npm and GitHub Actions update PRs are reviewed.
 - [ ] Verify Vercel security headers on deployment (CSP deferred until reviewed).
 - [ ] Confirm final public domain is not blocked by SSO/deployment protection.
