@@ -1,6 +1,6 @@
 # Final test plan (not yet executed)
 
-No test suite currently exists. The CI workflow is a build-only check; it has not been confirmed to run on the latest main commit. Testing begins after the current development scope is frozen.
+No automated test suite currently exists. Latest CI verified a clean install, production build and npm audit (0 vulnerabilities); all functional, authorization and device tests remain pending.
 
 ## Accounts and profiles
 - [ ] Sign up, email verification, sign in, sign out, expired session
@@ -72,7 +72,8 @@ No test suite currently exists. The CI workflow is a build-only check; it has no
 - [ ] Admin bootstrap only via owner SQL
 - [ ] Invite hash secrecy, rotation and entropy
 - [ ] SQL injection, XSS, input length, concurrency and abuse tests
-- [ ] Supabase security advisor and dependency audit
+- [x] Security Advisor reviewed: intended public read RPCs, authenticated SECURITY DEFINER entry points and deny-by-default admin table; still needs negative authorization tests.
+- [x] Dependency audit gate passed (0 vulnerabilities).
 
 ## Web/mobile
 - [ ] Responsive Android/iOS/mobile/tablet/desktop UI
@@ -99,7 +100,7 @@ No test suite currently exists. The CI workflow is a build-only check; it has no
 - [x] Build succeeds with Node 22 from a clean reproducible install.
 - [ ] Run web artifact workflow and verify generated files.
 - [ ] Web artifact workflow builds and contains required dist files.
-- [ ] Dependabot npm and GitHub Actions update PRs are reviewed.
+- [ ] Dependabot future npm and GitHub Actions update PRs are reviewed.
 - [ ] Verify Vercel security headers on deployment (CSP deferred until reviewed).
 - [ ] Confirm final public domain is not blocked by SSO/deployment protection.
 - [ ] Dependency audit has no unresolved high/critical issues.
