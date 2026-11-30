@@ -10,7 +10,7 @@ Last reviewed: 2026-11-30
 
 ## Verified infrastructure
 - [x] Supabase reports `ACTIVE_HEALTHY`; organization plan is Free.
-- [x] 16 public tables; all 16 have RLS enabled.
+- [x] Catalog recheck: 16 public tables; all 16 have RLS enabled.
 - [x] 42 recorded database migrations applied (including audit/performance follow-up).
 - [x] All 16 public tables currently have zero rows (fresh/empty app data).
 - [x] Direct table grants checked: sensitive financial, result, audit, room credential and admin tables have no direct anon/authenticated write grants. Public table SELECT is limited to tournaments; scoped user reads and profile/game-profile writes are granted as designed.
@@ -72,7 +72,7 @@ Last reviewed: 2026-11-30
 
 ## Remaining blockers / release work
 - [ ] Set Supabase Auth Site URL and exact redirect allowlist after final public domain is assigned.
-- [ ] Owner creates account, verifies email and bootstraps admin using owner-only SQL; account UUID is not yet known.
+- [ ] Admin allow-list currently has 0 entries. Owner must create/verify their account and bootstrap admin using owner-only SQL; account UUID is not yet known.
 - [ ] Restore-ready database baseline: first six historical migration sources were never committed. Export and validate a baseline on a separate disposable project/branch; never reset production.
 - [x] Build passed after JSX fix on commit `7016e37`.
 - [x] Vite 6.4.6 build passed and `npm audit` returned 0 vulnerabilities.
