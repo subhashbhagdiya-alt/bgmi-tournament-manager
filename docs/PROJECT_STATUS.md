@@ -11,12 +11,13 @@ Last reviewed: 2026-11-30
 ## Verified infrastructure
 - [x] Supabase reports `ACTIVE_HEALTHY`; organization plan is Free.
 - [x] 16 public tables; all 16 have RLS enabled.
-- [x] 40 recorded database migrations applied.
+- [x] 41 recorded database migrations applied (including audit/performance follow-up).
 - [x] All 16 public tables currently have zero rows (fresh/empty app data).
 - [x] Direct table grants checked: sensitive financial, result, audit, room credential and admin tables have no direct anon/authenticated write grants. Public table SELECT is limited to tournaments; scoped user reads and profile/game-profile writes are granted as designed.
 - [x] Vercel project exists and is linked to GitHub.
 - [x] Environment variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` exist in Production, Preview and Development; values were not exposed in this audit.
 - [x] Vercel Node runtime aligned to 22.x to match GitHub workflows.
+- [x] Baseline response headers committed in `vercel.json`; still need to verify on a deployment.
 - [x] Vercel deployment is paused/ignored; recent production deployments are CANCELED. No successful current production deployment.
 - [x] Vercel SSO/deployment protection is enabled; verify public access via final custom domain before launch.
 - [x] CI build workflow now runs on relevant pushes to main and can be manually triggered. Actual current run result is not confirmed.
@@ -41,9 +42,10 @@ Last reviewed: 2026-11-30
 - [x] Selected privileged RPC definitions reviewed: admin RPCs call `is_app_admin()`; user RPCs check auth/ownership. All inspected SECURITY DEFINER functions use empty `search_path`.
 - [ ] Authorization/negative tests are still required; code review is not proof.
 - [ ] Supabase Security Advisor: 2 anonymous SECURITY DEFINER warnings (public read-only leaderboard/capacity endpoints); 34 authenticated SECURITY DEFINER warnings (intentional RPC entry points, must test authorization); 1 INFO (RLS enabled on `app_admins` without policies, expected deny-by-default).
-- [ ] Supabase Performance Advisor: 13 foreign-key indexes missing, 1 auth/RLS initplan optimization, 9 indexes reported unused (do not remove without workload evidence).
+- [x] Performance audit fix migration applied: added 13 FK indexes and changed coupon-owner RLS to initplan-safe `(select auth.uid())`; recheck cleared both warnings.
+- [ ] Advisor now reports 22 unused indexes. Project tables are empty, so usage stats are not meaningful yet; do not drop without workload evidence.
 - [x] Supabase Health Advisor currently returns no findings.
-- [ ] Dependency lockfile is absent; dependency audit and reproducible install pending.
+- [ ] Dependency lockfile is absent. Latest verified build installed dependencies and reported 2 npm vulnerabilities (1 moderate, 1 high); new CI high-severity audit gate is running/pending.
 - [ ] No automated unit/integration test suite exists yet.
 
 ## Development changes in this pass
@@ -52,6 +54,7 @@ Last reviewed: 2026-11-30
 - [x] Added point/coupon terms and privacy disclosure.
 - [x] Added release/owner checklist for admin bootstrap, Auth redirects, Vercel and schema restoration.
 - [x] Paused Vercel deployment/builds to avoid accidental production publishing and Free build usage.
+- [x] CI build on commit `7016e37` succeeded (build only; npm reported 2 vulnerabilities). Latest CI run after adding audit gate is pending.
 - [x] Updated CI workflow to run on relevant main-branch changes.
 - [x] Added weekly Dependabot checks.
 - [x] Added baseline Vercel response security headers.
@@ -62,10 +65,11 @@ Last reviewed: 2026-11-30
 - [ ] Set Supabase Auth Site URL and exact redirect allowlist after final public domain is assigned.
 - [ ] Owner creates account, verifies email and bootstraps admin using owner-only SQL; account UUID is not yet known.
 - [ ] Restore-ready database baseline: first six historical migration sources were never committed. Export and validate a baseline on a separate disposable project/branch; never reset production.
-- [ ] Run actual production build and record result. Previous build failed at Admin Console JSX and was fixed in commit `3a3e081`; current fix has not been verified.
+- [x] Build passed on commit `7016e37` after JSX fix. (The run did not have an audit gate; npm install reported 2 vulnerabilities.)
+- [ ] Current audit-gated CI run must finish; fix the high/moderate dependency advisories and then rerun.
 - [ ] Add meaningful automated tests for pure logic and database/RPC authorization; then execute functional test plan.
 - [ ] Security/abuse testing, RLS/RPC negative tests, XSS/SQL injection review and dependency audit.
-- [ ] Review/resolve performance advisor items (prioritize FK indexes and auth/RLS optimization; retain unused indexes pending real workload).
+- [x] FK-index and auth/RLS optimization advisor items resolved by the additive migration; retain unused indexes pending real workload.
 - [ ] Build web artifact and Android debug APK; install and test on device.
 - [ ] Final Vercel deployment, custom domain and public-access/protection verification.
 - [ ] Paid payments, refunds, payouts and reconciliation are not implemented and remain disabled; only add after legal/provider review and separate approval.
