@@ -105,7 +105,7 @@ No automated test suite currently exists. Latest CI on `a13368b` verified a clea
 - [ ] Confirm final public domain is not blocked by SSO/deployment protection.
 - [ ] Dependency audit has no unresolved high/critical issues.
 - [ ] Review Supabase Security Advisor: intentional public RPCs only; all authenticated privileged RPCs deny non-admin/unauthorized callers.
-- [ ] Review performance advisor missing FK indexes and RLS initplan warning; measure before dropping unused indexes.
+- [x] Performance Advisor no longer reports missing FK indexes or RLS initplan; 22 unused indexes remain, do not drop without workload evidence.
 - [ ] Verify map prize charts calculate positive remaining collection and match documented fee/minimum assumptions; TDM fee/prize model must be finalized.
 
 ## Release readiness
