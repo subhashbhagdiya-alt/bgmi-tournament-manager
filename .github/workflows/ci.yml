@@ -5,11 +5,12 @@ on:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/ci.yml'
+      - '.github/workflows/**'
       - 'src/**'
       - 'public/**'
       - 'index.html'
       - 'vite.config.*'
+      - 'vercel.json'
       - 'package.json'
       - 'package-lock.json'
 
@@ -35,3 +36,13 @@ jobs:
         run: npm install --ignore-scripts
       - name: Build production bundle
         run: npm run build
+      - name: Dependency vulnerability gate
+        run: npm audit --audit-level=high
+      - name: Upload generated lockfile for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-package-lock
+          path: package-lock.json
+          if-no-files-found: warn
+          retention-days: 7
