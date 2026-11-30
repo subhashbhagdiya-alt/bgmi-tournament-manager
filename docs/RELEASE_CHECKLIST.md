@@ -50,8 +50,8 @@ To produce a true restore baseline:
 5. Commit the verified baseline and document the exact Supabase CLI version/commands.
 
 ## Additional engineering gates
-- [x] Commit `package-lock.json` and use reproducible `npm ci` installs in CI/web/Android workflows. Verify the latest CI run.
-- [x] Current npm audit returned 0 vulnerabilities after Vite 6.4.6 upgrade; weekly Dependabot checks configured. Review future update PRs.
+- [x] `package-lock.json` committed; CI/web/Android use `npm ci`. Latest CI run passed.
+- [x] npm audit returned 0 vulnerabilities after Vite 6.4.6 upgrade; weekly Dependabot checks configured. Review future update PRs.
 - [ ] Automated unit/integration tests added and executed; current CI only builds.
 - [ ] Review Supabase Security Advisor warnings with authorization tests; no public access to privileged operations.
 - [ ] Review 13 missing foreign-key indexes and RLS initplan performance finding. Do not drop unused indexes without workload evidence.
