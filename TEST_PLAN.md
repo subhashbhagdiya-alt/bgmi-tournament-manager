@@ -94,10 +94,10 @@ No test suite currently exists. The CI workflow is a build-only check; it has no
 - [ ] Privacy notice accurately explains manual review and retention
 
 ## Infrastructure / build checks
-- [x] CI workflow triggered on relevant main push; earlier run passed production build + npm audit (0 vulnerabilities) on Vite 6.4.6.
-- [ ] Verify latest CI run after lockfile commit and workflow updates.
+- [x] CI workflow triggered on main; latest run passed `npm ci`, production build and npm audit (0 vulnerabilities) on Vite 6.4.6.
 - [x] `package-lock.json` committed; CI, web-artifact and Android workflows use `npm ci`.
-- [ ] Build succeeds with Node 22 from a clean reproducible install.
+- [x] Build succeeds with Node 22 from a clean reproducible install.
+- [ ] Run web artifact workflow and verify generated files.
 - [ ] Web artifact workflow builds and contains required dist files.
 - [ ] Dependabot npm and GitHub Actions update PRs are reviewed.
 - [ ] Verify Vercel security headers on deployment (CSP deferred until reviewed).
