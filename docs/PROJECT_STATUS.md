@@ -42,7 +42,7 @@ Last reviewed: 2026-11-30
 - [x] Catalog check: 41 public SECURITY DEFINER functions all set an empty `search_path`.
 - [x] Catalog check: only 2 public/anon-executable RPCs are exposed (`get_public_leaderboard`, `get_tournament_capacity`); other RPCs are not anon-executable.
 - [x] Selected privileged RPC definitions reviewed: admin RPCs call `is_app_admin()`; user RPCs check auth/ownership.
-- [x] SQL role-simulation negative test: authenticated role with no valid admin identity returned 0 rows from the admin audit RPC; no writes were performed.
+- [x] SQL negative test: simulated authenticated UUID `11111111-1111-1111-1111-111111111111` resolved via `auth.uid()`, `is_app_admin()` returned false, and admin audit RPC returned 0 rows; transaction rolled back, no writes.
 - [ ] Broader authorization/negative tests are still required; SQL simulation is not a substitute for live API/JWT tests.
 - [ ] Supabase Security Advisor: 2 anonymous SECURITY DEFINER warnings (public read-only leaderboard/capacity endpoints); 34 authenticated SECURITY DEFINER warnings (intentional RPC entry points, must test authorization); 1 INFO (RLS enabled on `app_admins` without policies, expected deny-by-default).
 - [x] Performance audit fix migration applied: added 13 FK indexes and changed coupon-owner RLS to initplan-safe `(select auth.uid())`; recheck cleared both warnings.
