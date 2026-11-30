@@ -1,6 +1,6 @@
 # Final test plan (not yet executed)
 
-No automated test suite currently exists. Latest CI verified a clean install, production build and npm audit (0 vulnerabilities); all functional, authorization and device tests remain pending.
+No automated test suite currently exists. Latest CI on `a13368b` verified a clean install, production build and npm audit (0 vulnerabilities); all functional, authorization and device tests remain pending.
 
 ## Accounts and profiles
 - [ ] Sign up, email verification, sign in, sign out, expired session
