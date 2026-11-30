@@ -10,7 +10,11 @@ function load() {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (isValidState(parsed)) return parsed;
+      if (isValidState(parsed)) {
+        // fill in fields added after the data was saved (older saves)
+        const base = initialState();
+        return { ...base, ...parsed, settings: { ...base.settings, ...parsed.settings }, daily: { ...base.daily, ...parsed.daily } };
+      }
     }
   } catch {
     /* corrupted or unavailable storage: fall back to seed data */

@@ -1,5 +1,6 @@
 import { seedTournaments, seedLeaderboard } from '../data/seed.js';
 import { entryCost, teamSize, validateRegistration } from './rules.js';
+import { COINS_PER_JOIN, REDEEM_COINS, REDEEM_RUPEES, XP_PER_DAILY, claimDaily, isTheme } from './rewards.js';
 
 export const POINTS_PER_JOIN = 10;
 
@@ -16,6 +17,9 @@ export function initialState() {
     },
     profile: { name: 'Player One', ign: 'PlayerOne' },
     leaderboard: seedLeaderboard.map((e) => ({ ...e })),
+    coins: 20,
+    daily: { last: '', streak: 0 },
+    settings: { theme: 'neon' },
   };
 }
 
@@ -28,7 +32,10 @@ export function isValidState(s) {
     && s.profile && typeof s.profile.ign === 'string' && s.profile.ign.length > 0
     && s.tournaments.every((t) => t && typeof t.id === 'string' && typeof t.name === 'string' && Number.isFinite(t.maxSlots) && !Number.isNaN(new Date(t.date).getTime()))
     && s.registrations.every((r) => r && typeof r.tournamentId === 'string' && Array.isArray(r.players))
-    && s.leaderboard.every((e) => e && typeof e.name === 'string' && e.name.length > 0 && Number.isFinite(e.points)),
+    && s.leaderboard.every((e) => e && typeof e.name === 'string' && e.name.length > 0 && Number.isFinite(e.points))
+    && (s.coins === undefined || (Number.isFinite(s.coins) && s.coins >= 0))
+    && (s.daily === undefined || (typeof s.daily.last === 'string' && Number.isFinite(s.daily.streak)))
+    && (s.settings === undefined || typeof s.settings === 'object'),
   );
 }
 
@@ -70,6 +77,7 @@ export function reducer(state, action) {
         registrations: [...state.registrations, reg],
         wallet: { balance: state.wallet.balance - cost, transactions: [tx('debit', cost, `Entry · ${t.name}`), ...state.wallet.transactions] },
         leaderboard: addPoints(state.leaderboard, state.profile.ign, POINTS_PER_JOIN),
+        coins: state.coins + COINS_PER_JOIN,
       };
     }
 
@@ -82,6 +90,7 @@ export function reducer(state, action) {
         registrations: state.registrations.filter((r) => r.id !== reg.id),
         wallet: { balance: state.wallet.balance + reg.paid, transactions: [tx('credit', reg.paid, `Refund · ${t.name}`), ...state.wallet.transactions] },
         leaderboard: addPoints(state.leaderboard, state.profile.ign, -POINTS_PER_JOIN),
+        coins: Math.max(0, state.coins - COINS_PER_JOIN),
       };
     }
 
@@ -122,9 +131,45 @@ export function reducer(state, action) {
 
     case 'SET_PROFILE': {
       const ign = (action.ign || '').trim();
-      if (ign.length < 2) return state;
-      return { ...state, profile: { ...state.profile, ign } };
+      if (ign.length < 2 || ign.length > 24) return state;
+      const oldKey = state.profile.ign.toLowerCase();
+      const newKey = ign.toLowerCase();
+      // cannot take a name another player already has on the leaderboard
+      if (newKey !== oldKey && state.leaderboard.some((e) => e.name.toLowerCase() === newKey)) return state;
+      // keep XP when the name changes
+      return {
+        ...state,
+        profile: { ...state.profile, ign },
+        leaderboard: state.leaderboard.map((e) => (e.name.toLowerCase() === oldKey ? { ...e, name: ign } : e)),
+      };
     }
+
+    case 'CLAIM_DAILY': {
+      const r = claimDaily(state.daily, action.today);
+      if (!r) return state;
+      return {
+        ...state,
+        coins: state.coins + r.coins,
+        daily: { last: action.today, streak: r.streak },
+        leaderboard: addPoints(state.leaderboard, state.profile.ign, XP_PER_DAILY),
+      };
+    }
+
+    case 'REDEEM_COINS': {
+      const bundles = Math.floor(Number(action.bundles));
+      if (!(bundles >= 1)) return state;
+      const cost = bundles * REDEEM_COINS;
+      if (state.coins < cost) return state;
+      const rupees = bundles * REDEEM_RUPEES;
+      return {
+        ...state,
+        coins: state.coins - cost,
+        wallet: { balance: state.wallet.balance + rupees, transactions: [tx('credit', rupees, `Redeemed ${cost} coins`), ...state.wallet.transactions] },
+      };
+    }
+
+    case 'SET_THEME':
+      return isTheme(action.theme) ? { ...state, settings: { ...state.settings, theme: action.theme } } : state;
 
     case 'RESET':
       return initialState();
