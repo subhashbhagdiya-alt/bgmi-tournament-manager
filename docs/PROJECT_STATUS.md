@@ -45,8 +45,9 @@ Last reviewed: 2026-11-30
 - [x] Performance audit fix migration applied: added 13 FK indexes and changed coupon-owner RLS to initplan-safe `(select auth.uid())`; recheck cleared both warnings.
 - [ ] Advisor now reports 22 unused indexes. Project tables are empty, so usage stats are not meaningful yet; do not drop without workload evidence.
 - [x] Supabase Health Advisor currently returns no findings.
-- [x] `package-lock.json` committed; CI uses reproducible `npm ci` installs.
+- [x] `package-lock.json` committed; CI, web and Android workflows use reproducible `npm ci` installs.
 - [x] Vite upgraded from vulnerable 5.4.21 to 6.4.6; latest verified `npm audit` found 0 vulnerabilities. Dependabot weekly update checks configured.
+- [x] CI run on commit `4f7e5c2` passed clean `npm ci`, production build and `npm audit` (0 vulnerabilities).
 - [ ] Automated tests are not implemented; functional and authorization tests remain pending.
 - [ ] No automated unit/integration test suite exists yet.
 
@@ -69,7 +70,8 @@ Last reviewed: 2026-11-30
 - [ ] Restore-ready database baseline: first six historical migration sources were never committed. Export and validate a baseline on a separate disposable project/branch; never reset production.
 - [x] Build passed after JSX fix on commit `7016e37`.
 - [x] Vite 6.4.6 build passed and `npm audit` returned 0 vulnerabilities on commit `606369b`.
-- [ ] Verify the latest `npm ci` workflow run after the lockfile/workflow updates; then run the manual web and Android artifact workflows.
+- [x] Latest CI run on `4f7e5c2` verified `npm ci`, Vite build and audit gate (0 vulnerabilities).
+- [ ] Run the manual web artifact and Android APK workflows; install/test APK.
 - [ ] Add meaningful automated tests for pure logic and database/RPC authorization; then execute functional test plan.
 - [ ] Security/abuse testing, RLS/RPC negative tests, XSS/SQL injection review and dependency audit.
 - [x] FK-index and auth/RLS optimization advisor items resolved by the additive migration; retain unused indexes pending real workload.
