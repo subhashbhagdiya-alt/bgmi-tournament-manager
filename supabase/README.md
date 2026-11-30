@@ -43,8 +43,11 @@ Project: `ztveuftgtgmaallxnabo` (Mumbai region). Applied migrations:
 - `20261129155442_revoke_direct_trigger_function_execution`
 - `20261129155538_player_points_history_rpc`
 - `20261129160600_support_privacy_category`
+- `20261130022105_audit_missing_fk_indexes_and_rls_initplan`
 
 The original SQL files for the first six applied migrations are absent from this repository. Do not recreate or replay guessed historical migrations. Review live catalog state before structural changes and keep all new incremental migrations versioned.
+
+The 2026-11-30 audit migration added indexes for 13 foreign-key columns and changed the free-entry coupon owner policy to use `(select auth.uid())`. The performance advisor no longer reports unindexed foreign keys or the auth/RLS initplan finding; it currently reports unused indexes, which should not be removed before meaningful workload data exists.
 
 See [SCHEMA_STATUS.md](./SCHEMA_STATUS.md) for a live catalog inventory and security-advisor snapshot. It is documentation, not a database restore.
 
