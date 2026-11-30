@@ -61,6 +61,7 @@ Last reviewed: 2026-11-30
 - [x] Paused Vercel deployment/builds to avoid accidental production publishing and Free build usage.
 - [x] CI build/audit gate passed on the latest workflow code commit; Vite 6.4.6 and npm audit 0 vulnerabilities.
 - [x] CI now runs `npm test` before build; latest run passed 6/6 unit tests, build and audit.
+- [x] Manual web and Android artifact workflows also run `npm test` before build.
 - [x] Updated CI workflow to run on relevant main-branch changes.
 - [x] Added weekly Dependabot checks.
 - [x] Added baseline Vercel response security headers.
