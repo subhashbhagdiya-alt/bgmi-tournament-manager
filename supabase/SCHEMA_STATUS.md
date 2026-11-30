@@ -1,6 +1,6 @@
 # Live schema snapshot notes
 
-> Snapshot taken 2026-11-29 from the active Supabase project. This is documentation only, not a restore-ready SQL dump. It intentionally excludes live user rows, auth data, room credentials, secrets and payment records.
+> Catalog inventory initially captured 2026-11-29; advisor recheck 2026-11-30 from the active Supabase project. This is documentation only, not a restore-ready SQL dump. It intentionally excludes live user rows, auth data, room credentials, secrets and payment records.
 
 ## Catalog inventory at snapshot
 - 16 public tables
@@ -50,7 +50,9 @@
 ## Privileged RPC notes
 SECURITY DEFINER functions are API entry points. Admin functions check the allow-list; user functions check auth/ownership. Trigger-only functions had direct EXECUTE revoked. All SECURITY DEFINER functions use empty search_path to reduce object-shadowing risk.
 
-Supabase Security Advisor at snapshot reports two anonymous SECURITY DEFINER read endpoints (`get_public_leaderboard`, `get_tournament_capacity`) and authenticated SECURITY DEFINER RPCs. Those are intentional access patterns but require the deferred authorization tests before production.
+Supabase Security Advisor recheck 2026-11-30 reports two anonymous SECURITY DEFINER read endpoints (`get_public_leaderboard`, `get_tournament_capacity`) and 34 authenticated SECURITY DEFINER RPCs. These are intended API entry points; selected admin/user functions were inspected and include allow-list/auth/ownership checks, but negative authorization tests remain mandatory. It also reports one INFO finding for `app_admins` RLS with no policy (intentional deny-by-default).
+
+Performance audit migration `20261130022105_audit_missing_fk_indexes_and_rls_initplan` added indexes for 13 FK columns and optimized the coupon owner RLS predicate. The current Performance Advisor no longer reports unindexed FKs or the auth/RLS initplan. It reports 22 unused indexes; because the project has no workload data, do not remove them yet.
 
 ## Migration reproducibility
 The first six migrations were applied before their SQL sources were tracked. See `supabase/README.md`. Do not create replacement files with guessed timestamps or SQL. A clean-project bootstrap/reconstruction remains a separate task; this snapshot is a catalog guide, not a deployable baseline.
