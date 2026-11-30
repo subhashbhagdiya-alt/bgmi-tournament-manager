@@ -40,7 +40,7 @@ Last reviewed: 2026-11-30
 ## Audit observations
 - [x] Critical direct table grants reviewed and appear restricted.
 - [x] Selected privileged RPC definitions reviewed: admin RPCs call `is_app_admin()`; user RPCs check auth/ownership. All inspected SECURITY DEFINER functions use empty `search_path`.
-- [x] SQL role-simulation negative test: a non-admin authenticated identity returned 0 rows from the admin audit RPC; no writes were performed.
+- [x] SQL role-simulation negative test: authenticated role with no valid admin identity returned 0 rows from the admin audit RPC; no writes were performed.
 - [ ] Broader authorization/negative tests are still required; SQL simulation is not a substitute for live API/JWT tests.
 - [ ] Supabase Security Advisor: 2 anonymous SECURITY DEFINER warnings (public read-only leaderboard/capacity endpoints); 34 authenticated SECURITY DEFINER warnings (intentional RPC entry points, must test authorization); 1 INFO (RLS enabled on `app_admins` without policies, expected deny-by-default).
 - [x] Performance audit fix migration applied: added 13 FK indexes and changed coupon-owner RLS to initplan-safe `(select auth.uid())`; recheck cleared both warnings.
