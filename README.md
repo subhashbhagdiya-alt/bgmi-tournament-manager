@@ -44,7 +44,7 @@ npm run preview
 ```
 
 ## Builds and checks
-- GitHub Actions CI runs a production build on relevant pushes to `main`; it can also be started manually. No automated test suite is currently included.
+- GitHub Actions CI runs a production build and high-severity npm audit gate on relevant pushes to `main`; it can also be started manually. `package-lock.json` is committed and CI uses `npm ci`. No automated test suite is currently included.
 - GitHub → Actions → **Build Web App** → Run workflow builds/downloads the static website artifact.
 - For Android, run **Build Android APK**. Both artifact workflows are manual-only to conserve free CI minutes. Artifacts are retained for 14 days.
 - CI and artifact workflows use Node.js 22. The Android workflow creates a debug APK only; Play Store release requires signing and release configuration.
@@ -65,7 +65,7 @@ See [TEST_PLAN.md](./TEST_PLAN.md). Build, functional and security tests are **n
 
 ## Pending before launch
 - Full functional, security, abuse and mobile testing
-- Dependency lockfile and dependency audit; Dependabot weekly update checks are configured
+- Automated unit/integration and functional testing; CI currently checks build and dependency audit only
 - Admin account bootstrap after the owner's account exists (owner-only SQL; see `docs/RELEASE_CHECKLIST.md`)
 - Supabase Auth recovery Site URL / redirect allowlist configuration
 - Verified clean-schema restore baseline; historical first six migration sources are missing
