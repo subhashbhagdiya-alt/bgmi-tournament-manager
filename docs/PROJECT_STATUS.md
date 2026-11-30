@@ -40,6 +40,7 @@ Last reviewed: 2026-11-30
 - [ ] Set Supabase Auth Site URL and exact redirect allowlist after the final domain is assigned.
 - [ ] Owner creates account, verifies email and bootstraps admin using owner-only SQL; account UUID is not yet known.
 - [ ] Restore-ready database baseline: the first six historical migration sources were never committed. A catalog inventory is not a restore dump. Export and validate a baseline on a separate disposable project/branch; never reset production.
+- [ ] Re-run production build after JSX fix commit `3a3e081`; the latest recorded CI build before the fix failed in `src/main.jsx` (Admin Console extra closing `</div>`), now corrected but not yet re-verified.
 - [ ] Functional tests (multi-user, registration, team, results, coupons, room access, support).
 - [ ] Security/abuse testing and dependency review.
 - [ ] Build web and Android debug APK; install and test the APK.
