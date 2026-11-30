@@ -1,6 +1,6 @@
 # Final test plan (not yet executed)
 
-Testing is intentionally deferred until development is complete.
+No test suite currently exists. The CI workflow is a build-only check; it has not been confirmed to run on the latest main commit. Testing begins after the current development scope is frozen.
 
 ## Accounts and profiles
 - [ ] Sign up, email verification, sign in, sign out, expired session
@@ -92,6 +92,18 @@ Testing is intentionally deferred until development is complete.
 - [ ] Privacy tickets remain owner-scoped and admin-visible only
 - [ ] Admin reply/resolution for access, correction and deletion request
 - [ ] Privacy notice accurately explains manual review and retention
+
+## Infrastructure / build checks
+- [ ] CI workflow triggered by relevant main push; verify job logs and result.
+- [ ] Build succeeds with Node 22; run a clean reproducible install after package-lock is committed.
+- [ ] Web artifact workflow builds and contains required dist files.
+- [ ] Dependabot npm and GitHub Actions update PRs are reviewed.
+- [ ] Verify Vercel security headers on deployment (CSP deferred until reviewed).
+- [ ] Confirm final public domain is not blocked by SSO/deployment protection.
+- [ ] Dependency audit has no unresolved high/critical issues.
+- [ ] Review Supabase Security Advisor: intentional public RPCs only; all authenticated privileged RPCs deny non-admin/unauthorized callers.
+- [ ] Review performance advisor missing FK indexes and RLS initplan warning; measure before dropping unused indexes.
+- [ ] Verify map prize charts calculate positive remaining collection and match documented fee/minimum assumptions; TDM fee/prize model must be finalized.
 
 ## Release readiness
 - [ ] Legal/game-publisher/payment-provider review
