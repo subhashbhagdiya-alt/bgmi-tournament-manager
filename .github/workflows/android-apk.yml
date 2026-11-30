@@ -36,7 +36,7 @@ jobs:
           python scripts/generate_android_icons.py
       - name: Build debug APK
         run: cd android && ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: bgmi-arena-android-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
