@@ -11,7 +11,7 @@ Last reviewed: 2026-11-30
 ## Verified infrastructure
 - [x] Supabase reports `ACTIVE_HEALTHY`; organization plan is Free.
 - [x] 16 public tables; all 16 have RLS enabled.
-- [x] 41 recorded database migrations applied (including audit/performance follow-up).
+- [x] 42 recorded database migrations applied (including audit/performance follow-up).
 - [x] All 16 public tables currently have zero rows (fresh/empty app data).
 - [x] Direct table grants checked: sensitive financial, result, audit, room credential and admin tables have no direct anon/authenticated write grants. Public table SELECT is limited to tournaments; scoped user reads and profile/game-profile writes are granted as designed.
 - [x] Vercel project exists and is linked to GitHub.
