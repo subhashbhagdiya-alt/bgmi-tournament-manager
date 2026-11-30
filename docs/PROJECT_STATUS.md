@@ -70,7 +70,7 @@ Last reviewed: 2026-11-30
 - [ ] Restore-ready database baseline: first six historical migration sources were never committed. Export and validate a baseline on a separate disposable project/branch; never reset production.
 - [x] Build passed after JSX fix on commit `7016e37`.
 - [x] Vite 6.4.6 build passed and `npm audit` returned 0 vulnerabilities.
-- [x] Latest CI run on `4f7e5c2` verified clean `npm ci`, Vite build and audit gate (0 vulnerabilities).
+- [x] Latest CI run on `a13368b` verified clean `npm ci`, Vite build and audit gate (0 vulnerabilities).
 - [ ] Run the manual web artifact and Android APK workflows; install/test APK.
 - [ ] Add meaningful automated tests for pure logic and database/RPC authorization; then execute functional test plan.
 - [ ] Security/abuse testing, RLS/RPC negative tests and XSS/SQL injection review. Dependency audit is currently clean.
