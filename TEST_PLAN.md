@@ -1,6 +1,6 @@
 # Final test plan (not yet executed)
 
-No automated test suite currently exists. Latest CI on `a13368b` verified a clean install, production build and npm audit (0 vulnerabilities); all functional, authorization and device tests remain pending.
+Automated tests are started. Latest CI on `f4d1617` passed 6/6 prize-plan unit tests, clean install, production build and npm audit (0 vulnerabilities). Integration, authorization and device tests remain pending.
 
 ## Accounts and profiles
 - [ ] Sign up, email verification, sign in, sign out, expired session
@@ -21,6 +21,7 @@ No automated test suite currently exists. Latest CI on `a13368b` verified a clea
 ## Tournament
 - [ ] Admin draft create/edit, prize JSON and rules JSON parse/validation, publish, lock, reopen, start, complete, cancel
 - [ ] Player sees event prizes and rules without unsafe rendering
+- [x] Automated map/minimum and fee/prize calculation unit tests (6 passing; scope is prize plans only).
 - [ ] Map/mode/size/minimum rules and prize JSON
 - [ ] Registration deadline shown as closed in UI and server RPC rejects after deadline
 - [ ] Open/full status synchronization after registration/cancellation
@@ -95,7 +96,7 @@ No automated test suite currently exists. Latest CI on `a13368b` verified a clea
 - [ ] Privacy notice accurately explains manual review and retention
 
 ## Infrastructure / build checks
-- [x] CI workflow triggered on main; latest run passed `npm ci`, production build and npm audit (0 vulnerabilities) on Vite 6.4.6.
+- [x] CI workflow triggered on main; latest run passed `npm ci`, 6/6 Node tests, production build and npm audit (0 vulnerabilities) on Vite 6.4.6.
 - [x] `package-lock.json` committed; CI, web-artifact and Android workflows use `npm ci`.
 - [x] Build succeeds with Node 22 from a clean reproducible install.
 - [ ] Run web artifact workflow and verify generated files.
