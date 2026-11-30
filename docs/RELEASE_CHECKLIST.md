@@ -26,8 +26,10 @@ This document is an operator checklist. Do not treat any unchecked item as compl
 - Environment variables: `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` on Production, Preview and Development.
 - Publishable/anon keys are browser-visible by design. Never add service-role keys or database passwords to Vite variables.
 - Current development pause: Ignore Build Step is `exit 0` to skip deployments. Clear it only for the final launch.
+- Vercel runtime is set to Node 22.x to match GitHub workflows.
+- `vercel.json` contains baseline security response headers; CSP is deferred until Supabase auth, font, and network requirements are verified.
 - Before production launch, verify deployment protection/SSO does not block public custom-domain traffic. Do not disable protection on preview deployments without a reason.
-- Deployment remains intentionally paused until development and testing are complete.
+- Deployment remains intentionally paused until development and testing are complete. Current deployments are canceled, and SSO/deployment protection is enabled; test public access through the final custom domain before launch.
 
 ## Points & free-entry coupon policy
 - Award points only through admin-verified match results or an explicitly documented promo.
@@ -46,6 +48,14 @@ To produce a true restore baseline:
 3. Restore only into a separate disposable project/branch (do not reset or overwrite production).
 4. Compare tables, constraints, indexes, RLS policies, function definitions and grants against the live catalog.
 5. Commit the verified baseline and document the exact Supabase CLI version/commands.
+
+## Additional engineering gates
+- [ ] Commit `package-lock.json` and switch build workflows to reproducible `npm ci` installs.
+- [ ] Dependency audit and weekly Dependabot checks reviewed.
+- [ ] Automated unit/integration tests added and executed; current CI only builds.
+- [ ] Review Supabase Security Advisor warnings with authorization tests; no public access to privileged operations.
+- [ ] Review 13 missing foreign-key indexes and RLS initplan performance finding. Do not drop unused indexes without workload evidence.
+- [ ] Validate baseline response headers on a deployed preview; add CSP only after app/auth requirements are checked.
 
 ## Release gate
 - [ ] Password recovery redirect allowlist verified
