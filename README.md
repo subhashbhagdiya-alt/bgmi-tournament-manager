@@ -11,7 +11,11 @@ A responsive tournament platform for a BGMI community: browse and filter tournam
 - My Teams: lineups, match room ID/password (shown once the admin sets them)
 - Leaderboard (+10 points per join, admin can award points)
 - Admin preview: create/delete tournaments, change status, set room credentials, award points, reset data
-- Mobile bottom navigation, toasts, keyboard-accessible modal
+- **Rewards:** coins, XP levels (Rookie → Legend), daily streak reward, redeem 100 coins for ₹10 wallet credit
+- **Recommended for you:** suggestions by start time, value for your wallet, your favourite mode, and filling-fast matches
+- **Tournament details sheet:** tap any card for prize chart, rules and room details
+- **Themes:** Neon Lime, Cyber Blue, Royal Gold, Crimson (Options menu)
+- Touch-friendly UI: large tap targets, swipeable chips and cards, phone bottom navigation, safe-area support, light vibration feedback
 - Hash routing (`#tournaments`, `#wallet`, …) so refresh and back button work
 
 ## Run locally
@@ -31,6 +35,7 @@ CI runs both on every push and pull request (`.github/workflows/ci.yml`).
 ## Project layout
 ```
 src/lib/rules.js       pure business rules (validation, slots, formatting)
+src/lib/rewards.js     levels, daily streak, coin redeem, suggestions, themes
 src/lib/reducer.js     all state changes (register, cancel, refund, admin actions)
 src/lib/store.js       persistence hook (localStorage today; swap for Supabase later)
 src/components/        UI pages and shared components

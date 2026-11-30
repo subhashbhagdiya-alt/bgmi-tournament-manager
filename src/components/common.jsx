@@ -50,3 +50,8 @@ export function Toasts({ toasts }) {
 
 export const fmtDate = (iso) =>
   new Date(iso).toLocaleString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+
+// Small vibration on supported phones. Safe no-op elsewhere.
+export const haptic = (ms = 12) => {
+  try { if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(ms); } catch { /* ignore */ }
+};
