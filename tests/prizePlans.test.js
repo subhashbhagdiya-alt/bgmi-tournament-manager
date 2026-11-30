@@ -36,7 +36,8 @@ test('Erangel/Miramar team reward totals, player splits and balances are nonnega
       for (const row of plan.rows) {
         assert.ok(row.collection >= row.totalReward, map + ' ' + mode + ' remaining must not be negative');
         assert.equal(row.rewards.reduce((sum, n) => sum + n, 0), row.totalReward);
-        assert.equal(row.rewards[0] / players, row.rewards[0] / players);
+        const multiplier = row.entry / (map === 'Livik' ? 20 : 10);
+        assert.deepEqual(row.rewards.map(n => n / players), [50, 25, 20, 10].map(n => n * multiplier));
       }
     }
   }
