@@ -1,7 +1,7 @@
 {
   "name": "bgmi-tournament-manager",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "engines": { "node": ">=20" },
   "scripts": {
@@ -10,6 +10,6 @@
     "preview": "vite preview",
     "test": "node --test \"tests/*.test.js\""
   },
-  "dependencies": { "react": "^18.3.1", "react-dom": "^18.3.1" },
+  "dependencies": { "@supabase/supabase-js": "^2.45.0", "react": "^18.3.1", "react-dom": "^18.3.1" },
   "devDependencies": { "@vitejs/plugin-react": "^4.3.4", "vite": "^5.4.10" }
 }
