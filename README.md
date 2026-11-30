@@ -44,7 +44,7 @@ npm run preview
 ```
 
 ## Builds and checks
-- GitHub Actions CI runs a production build and high-severity npm audit gate on relevant pushes to `main`; it can also be started manually. `package-lock.json` is committed and CI uses `npm ci`. No automated test suite is currently included.
+- GitHub Actions CI runs a production build and high-severity npm audit gate on relevant pushes to `main`; it can also be started manually. `package-lock.json` is committed and CI uses `npm ci`. Node unit tests are included (`npm test`); current suite covers prize calculations only. Full integration/security tests are still pending.
 - GitHub → Actions → **Build Web App** → Run workflow builds/downloads the static website artifact.
 - For Android, run **Build Android APK**. Both artifact workflows are manual-only to conserve free CI minutes. Artifacts are retained for 14 days.
 - CI and artifact workflows use Node.js 22. The Android workflow creates a debug APK only; Play Store release requires signing and release configuration.
