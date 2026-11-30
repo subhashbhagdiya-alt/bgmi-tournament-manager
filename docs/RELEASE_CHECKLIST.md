@@ -54,7 +54,7 @@ To produce a true restore baseline:
 - [x] npm audit returned 0 vulnerabilities after Vite 6.4.6 upgrade; weekly Dependabot checks configured. Review future update PRs.
 - [ ] Automated unit/integration tests added and executed; current CI only builds.
 - [ ] Review Supabase Security Advisor warnings with authorization tests; no public access to privileged operations.
-- [ ] Review 13 missing foreign-key indexes and RLS initplan performance finding. Do not drop unused indexes without workload evidence.
+- [x] Missing FK indexes and RLS initplan finding resolved by migration; review 22 unused indexes only after workload data exists.
 - [ ] Validate baseline response headers on a deployed preview; add CSP only after app/auth requirements are checked.
 
 ## Release gate
