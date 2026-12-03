@@ -12,7 +12,9 @@ const modes = [
 ];
 const prizePlans = calculatePrizePlans();
 function App(){
- const [tab,setTab]=useState('Overview'); const [filter,setFilter]=useState('All');
+ const [tab,setTabState]=useState('Overview'); const [filter,setFilter]=useState('All');
+ const setTab=(nextTab)=>{if(nextTab===tab)return;window.history.pushState({bgmiTab:nextTab},'');setTabState(nextTab);};
+ const closeAuth=()=>{if(window.history.state?.bgmiAuthModal){window.history.back();}else{setAuthOpen(false);setAuthRecovery(false);}};
  const [session,setSession]=useState(null); const [authLoading,setAuthLoading]=useState(true); const [authOpen,setAuthOpen]=useState(false); const [authRecovery,setAuthRecovery]=useState(false);
  const [installPrompt,setInstallPrompt]=useState(null); const [installNotice,setInstallNotice]=useState(''); const [isInstalled,setIsInstalled]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(display-mode: standalone)').matches);
  useEffect(()=>{
@@ -22,6 +24,17 @@ function App(){
   window.addEventListener('beforeinstallprompt',handleInstall);window.addEventListener('appinstalled',handleInstalled);
   return ()=>{window.removeEventListener('beforeinstallprompt',handleInstall);window.removeEventListener('appinstalled',handleInstalled);};
  },[]);
+ useEffect(()=>{
+  const handlePopState=(event)=>{
+   if(authOpen){setAuthOpen(false);setAuthRecovery(false);return;}
+   setTabState(typeof event.state?.bgmiTab==='string'?event.state.bgmiTab:'Overview');
+  };
+  const handleEscape=(event)=>{if(event.key==='Escape'&&authOpen)closeAuth();};
+  window.addEventListener('popstate',handlePopState);
+  window.addEventListener('keydown',handleEscape);
+  return ()=>{window.removeEventListener('popstate',handlePopState);window.removeEventListener('keydown',handleEscape);};
+ },[authOpen]);
+ useEffect(()=>{if(authOpen)window.history.pushState({bgmiTab:tab,bgmiAuthModal:true},'');},[authOpen]);
  useEffect(()=>{
   if(!supabase){setAuthLoading(false);return;}
   let alive=true;
@@ -47,7 +60,7 @@ function App(){
   {tab==='My Teams'&&<TeamManager session={session} onSignIn={()=>setAuthOpen(true)} onProfile={()=>setTab('My Profile')}/>}{tab==='My Registrations'&&<RegistrationPanel session={session} onSignIn={()=>setAuthOpen(true)}/>}{tab==='My Results'&&<MyResults session={session} onSignIn={()=>setAuthOpen(true)}/>}{tab==='Support'&&<SupportPanel session={session} onSignIn={()=>setAuthOpen(true)}/>}{tab==='Notifications'&&<NotificationPanel session={session} onSignIn={()=>setAuthOpen(true)}/>}{tab==='Admin'&&<AdminPanel session={session} onSignIn={()=>setAuthOpen(true)}/>}
   {tab==='My Profile'&&<><div className="page-title"><h1>Player Profile</h1><p>Save your BGMI Gaming UID and in-game name to your private account profile.</p></div>{session?<GamingProfile session={session}/>:<div className="empty"><div>🔐</div><h3>Sign in required</h3><p>Sign in before saving your BGMI player details.</p><button className="primary" onClick={()=>setAuthOpen(true)}>Sign in / Sign up</button></div>}</>}
   <footer>BGMI ARENA <span>Community tournament prototype · Play fair, compete responsibly.</span><nav className="footer-links"><a href="/privacy.html">Privacy</a><a href="/terms.html">Rules & Terms</a><a href="https://github.com/subhashbhagdiya-alt/bgmi-tournament-manager" target="_blank" rel="noreferrer">GitHub</a></nav></footer>
- </main>{authOpen&&<AuthModal key={authRecovery?'recovery':'signin'} initialMode={authRecovery?'recovery':'signin'} onClose={()=>{setAuthOpen(false);setAuthRecovery(false);}} onSuccess={()=>{setAuthOpen(false);setAuthRecovery(false);}}/>}</div>
+ </main>{authOpen&&<AuthModal key={authRecovery?'recovery':'signin'} initialMode={authRecovery?'recovery':'signin'} onClose={closeAuth} onSuccess={closeAuth}/>}</div>
 }
 function AuthModal({initialMode='signin',onClose,onSuccess}){
  const [mode,setMode]=useState(initialMode); const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [confirmPassword,setConfirmPassword]=useState(''); const [busy,setBusy]=useState(false); const [message,setMessage]=useState(''); const [error,setError]=useState('');
