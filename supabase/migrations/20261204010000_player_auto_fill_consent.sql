@@ -10,9 +10,11 @@ alter table public.player_auto_fill_preferences enable row level security;
 drop policy if exists "Players read own auto fill preferences" on public.player_auto_fill_preferences;
 create policy "Players read own auto fill preferences" on public.player_auto_fill_preferences for select to authenticated using (user_id=(select auth.uid()));
 revoke all on public.player_auto_fill_preferences from public,anon,authenticated;
-grant select on public.player_auto_fill_preferences to authenticated;
+grant select,insert,update on public.player_auto_fill_preferences to authenticated;
+create policy "Players insert own auto fill preferences" on public.player_auto_fill_preferences for insert to authenticated with check (user_id=(select auth.uid()));
+create policy "Players update own auto fill preferences" on public.player_auto_fill_preferences for update to authenticated using (user_id=(select auth.uid())) with check (user_id=(select auth.uid()));
 create or replace function public.set_my_auto_fill_preferences(p_mode public.tournament_mode,p_allow_assignment boolean,p_allow_team_fill boolean)
-returns void language plpgsql security definer set search_path='' as $$
+returns void language plpgsql security invoker set search_path='' as $
 declare v_uid uuid:=auth.uid();
 begin
  if v_uid is null then raise exception 'Authentication required' using errcode='28000'; end if;
