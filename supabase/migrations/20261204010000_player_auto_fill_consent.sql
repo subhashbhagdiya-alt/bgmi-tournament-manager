@@ -14,7 +14,7 @@ grant select,insert,update on public.player_auto_fill_preferences to authenticat
 create policy "Players insert own auto fill preferences" on public.player_auto_fill_preferences for insert to authenticated with check (user_id=(select auth.uid()));
 create policy "Players update own auto fill preferences" on public.player_auto_fill_preferences for update to authenticated using (user_id=(select auth.uid())) with check (user_id=(select auth.uid()));
 create or replace function public.set_my_auto_fill_preferences(p_mode public.tournament_mode,p_allow_assignment boolean,p_allow_team_fill boolean)
-returns void language plpgsql security invoker set search_path='' as $
+returns void language plpgsql security invoker set search_path='' as $func$
 declare v_uid uuid:=auth.uid();
 begin
  if v_uid is null then raise exception 'Authentication required' using errcode='28000'; end if;
@@ -22,7 +22,7 @@ begin
  insert into public.player_auto_fill_preferences(user_id,mode,allow_assignment,allow_team_fill,updated_at)
  values(v_uid,p_mode,coalesce(p_allow_assignment,false),coalesce(p_allow_team_fill,false),now())
  on conflict(user_id,mode) do update set allow_assignment=excluded.allow_assignment,allow_team_fill=excluded.allow_team_fill,updated_at=now();
-end $$;
+end $func$;
 revoke all on function public.set_my_auto_fill_preferences(public.tournament_mode,boolean,boolean) from public,anon;
 grant execute on function public.set_my_auto_fill_preferences(public.tournament_mode,boolean,boolean) to authenticated;
 create or replace function public.get_my_teams()
